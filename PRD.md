@@ -1,102 +1,118 @@
 # Product Requirements Document (PRD)
-**Nama Produk:** Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa Berbasis Web  
-**Versi Dokumen:** 1.0  
-**Tanggal:** 1 Desember 2026  
-**Penyusun:** Mohamad Thareq Hanne (NIM: 2506663 — Kelas 3C)  
-**Target Lingkungan:** Program Studi Pendidikan Ilmu Komputer  
 
----
+**Nama Produk:** Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa Berbasis Web (Platform Portofolio & Rekam Jejak Akademik Ala LinkedIn)
+
+**Versi Dokumen:** 1.1
+
+**Tanggal:** 1 Desember 2026
+
+**Penyusun:** Mohamad Thareq Hanne (NIM: 2506663 — Kelas 3C)
+
+**Target Lingkungan:** Program Studi Pendidikan Ilmu Komputer
 
 ## 1. Ringkasan Produk (Product Overview)
-Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa adalah aplikasi berbasis web terpusat untuk mencatat, memverifikasi, mengarsipkan, dan memantau riwayat aktivitas maupun prestasi mahasiswa di tingkat program studi. Platform ini menggantikan pengumpulan data manual berbasis formulir terpisah dengan sistem terintegrasi yang melayani empat peran pengguna (**Admin**, **Dosen**, **Mahasiswa**, dan **Guest**) serta memenuhi standar minimal 20 fungsi pengelolaan data (CRUD).
 
----
+Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa adalah platform portofolio akademik dan kemahasiswaan berbasis web yang mengadopsi konsep **LinkedIn**. Dalam ekosistem ini, **Mahasiswa** membangun etalase profil profesional dan mengunggah seluruh riwayat proyek, lomba, prestasi, serta pengalaman organisasi secara mandiri; **Dosen** berperan sebagai validator yang memverifikasi kebenaran keterlibatan mahasiswa pada proyek/kegiatan yang diklaim; **Admin** mengelola master data dan validasi administratif; serta **Masyarakat Umum (Guest)** dapat menjelajahi profil, portofolio, dan rekam jejak terverifikasi setiap mahasiswa secara terbuka.
 
 ## 2. Latar Belakang & Pernyataan Masalah (Problem Statement)
 
 ### Permasalahan Saat Ini
-* **Arsip Mahasiswa Terfragmentasi:** Bukti keikutsertaan kegiatan dan sertifikat penghargaan disimpan secara terpisah di penyimpanan pribadi masing-masing mahasiswa, sehingga menyulitkan penyusunan portofolio atau pendaftaran beasiswa secara cepat.
-* **Minimnya Pemetaan Potensi Mahasiswa:** Dosen kesulitan menelusuri rekam jejak, minat, dan keahlian mahasiswa secara akurat saat merekrut asisten proyek penelitian/pengabdian atau delegasi kompetisi.
-* **Keterbatasan Visibilitas Aktivitas Kelembagaan:** Berdasarkan hasil wawancara dengan dosen program studi (Dr. Harsa Wara Prabawa, S.Si., M.Pd.), program studi belum memiliki basis data terpadu yang merekam aktivitas kemahasiswaan secara menyeluruh—baik di himpunan (Kemakom), Unit Kegiatan Mahasiswa (UKM), maupun organisasi di luar kampus—padahal data tersebut krusial untuk pembinaan akademik dan pemetaan prodi.
+
+* **Arsip Mahasiswa Terfragmentasi:** Bukti keikutsertaan kegiatan dan sertifikat penghargaan disimpan secara terpisah di penyimpanan pribadi masing-masing mahasiswa, sehingga menyulitkan penyusunan portofolio publik atau pendaftaran beasiswa/karier secara cepat.
+
+* **Minimnya Pemetaan Potensi & Rekam Jejak Terverifikasi:** Dosen, program studi, maupun mitra eksternal kesulitan menelusuri profil keahlian, pengalaman proyek, dan rekam jejak mahasiswa yang telah tervalidasi keabsahannya.
+
+* **Keterbatasan Visibilitas Aktivitas Kelembagaan:** Berdasarkan hasil wawancara dengan dosen program studi (Dr. Harsa Wara Prabawa, S.Si., M.Pd.), program studi belum memiliki basis data terpadu yang merekam aktivitas kemahasiswaan secara menyeluruh—baik di himpunan (Kemakom), Unit Kegiatan Mahasiswa (UKM), maupun organisasi di luar kampus.
 
 ### Solusi yang Diusulkan
-Menyediakan platform web satu pintu di mana mahasiswa dapat mendokumentasikan proyek dosen, kompetisi, prestasi, serta aktivitas organisasi; dosen dan admin memvalidasi keabsahan data; dan pihak program studi maupun publik dapat melihat rekapitulasi capaian secara terstruktur.
 
----
+Menghadirkan platform jejaring portofolio mahasiswa satu pintu bergaya LinkedIn:
+
+1. **Mahasiswa** menjadi kreator konten portofolionya sendiri (menginput proyek, organisasi, lomba, dan sertifikat).
+2. **Dosen** memberikan stempel kepercayaan (*verified badge*) melalui fitur validasi atas kegiatan/proyek yang melibatkan dirinya.
+3. **Masyarakat Umum (Guest)** dapat mengakses halaman profil publik mahasiswa, mencari talenta berdasarkan keahlian, dan melihat riwayat kegiatan yang sudah terverifikasi.
 
 ## 3. Tujuan & Kriteria Keberhasilan (Goals & Success Metrics)
 
-| Tujuan Utama | Indikator Keberhasilan (KPI) |
-| :--- | :--- |
-| **Sentralisasi Arsip Mahasiswa** | 100% bukti aktivitas (proyek, lomba, sertifikat, organisasi) tersimpan dalam satu profil terstruktur dan dapat diunduh sebagai rekap portofolio. |
-| **Validasi Data Terpercaya** | Seluruh klaim keterlibatan proyek diverifikasi oleh Dosen terkait dan disahkan oleh Admin sebelum masuk ke rekap resmi prodi. |
-| **Efisiensi Pencarian Talenta** | Dosen/Admin dapat menemukan kandidat asisten proyek atau delegasi lomba berdasarkan bidang keahlian dan riwayat aktivitas dalam hitungan detik. |
-| **Kepatuhan Spesifikasi Sistem** | Sistem mengimplementasikan minimal 20 fungsi CRUD, autentikasi multi-peran (4 peran dengan antarmuka berbeda), serta dukungan integrasi API eksternal. |
-
----
+| Tujuan Utama | Indikator Keberhasilan (KPI) | 
+| ----- | ----- | 
+| **Profil Portofolio Publik Ala LinkedIn** | Setiap mahasiswa memiliki halaman profil publik yang menampilkan ringkasan diri, keahlian (*skills*), serta linimasa pengalaman proyek, organisasi, dan prestasi. | 
+| **Validasi Kredibel oleh Dosen** | Dosen dapat memverifikasi klaim keterlibatan proyek/bimbingan mahasiswa dengan cepat tanpa dibebani tugas menginput data proyek dari awal. | 
+| **Aksesibilitas Publik (Guest)** | Masyarakat umum, perekrut, dan mitra dapat mencari serta melihat profil dan capaian mahasiswa secara terbuka tanpa perlu login. | 
+| **Kepatuhan Spesifikasi Sistem** | Sistem mengimplementasikan minimal 20 fungsi CRUD, autentikasi multi-peran (4 peran dengan antarmuka berbeda), serta dukungan integrasi API eksternal. | 
 
 ## 4. Peran Pengguna & Hak Akses (User Roles & Permissions)
 
-| Peran | Deskripsi Pengguna | Hak Akses & Tanggung Jawab Utama |
-| :--- | :--- | :--- |
-| **Admin** | Staf program studi / pengelola akademik | Mengelola akun pengguna, master data mahasiswa & dosen, melakukan validasi akhir dokumen bukti, menetapkan poin keaktifan, dan mengunduh laporan rekapitulasi prodi. |
-| **Dosen** | Dosen pembimbing proyek penelitian/pengabdian & lomba | Mengelola data proyek dosen, memverifikasi keterlibatan mahasiswa pada proyek/lomba bimbingannya, memantau keaktifan mahasiswa bimbingan, dan mencari kandidat mahasiswa. |
-| **Mahasiswa** | Mahasiswa aktif program studi | Mencatat riwayat keterlibatan proyek dosen, lomba, prestasi, serta aktivitas organisasi; mengunggah berkas bukti; memantau status validasi; dan mengunduh rekap portofolio. |
-| **Guest** | Pengunjung umum tanpa login (calon mahasiswa, mitra, masyarakat) | Mengakses halaman beranda publik, melihat informasi umum sistem, etalase prestasi unggulan mahasiswa, serta statistik agregat keaktifan program studi. |
-
----
+| Peran | Deskripsi Pengguna | Hak Akses & Tanggung Jawab Utama | 
+| ----- | ----- | ----- | 
+| **Mahasiswa** | Mahasiswa aktif program studi | Mengelola profil portofolio (bio, keahlian, foto), mengunggah seluruh riwayat kegiatan (proyek bersama dosen/mandiri, lomba, prestasi, organisasi), melampirkan bukti, memilih dosen terkait untuk validasi, dan mengunduh CV/portofolio. | 
+| **Dosen** | Dosen program studi | **Berfokus pada validasi:** Meninjau daftar pengajuan kegiatan/proyek yang menandai namanya (*tag*), memverifikasi atau meminta revisi atas klaim keterlibatan mahasiswa, serta melihat rekap mahasiswa yang telah divalidasi. *(Dosen tidak perlu membuat master data proyek).* | 
+| **Admin** | Staf program studi / pengelola akademik | Mengelola akun pengguna, master data mahasiswa & dosen, memvalidasi dokumen administratif (organisasi/lomba eksternal), menetapkan poin keaktifan, dan mengunduh laporan prodi. | 
+| **Guest** | Masyarakat umum, perekrut, calon mahasiswa (tanpa login) | Menjelajahi direktori mahasiswa, mencari mahasiswa berdasarkan nama/keahlian, membuka halaman profil publik lengkap beserta lencana validasi (*verified*), dan melihat statistik prodi. | 
 
 ## 5. Kebutuhan Fungsional (Functional Requirements)
 
 ### 5.1 Autentikasi & Manajemen Sesi
-* **FR-01 Login Multi-Peran:** Pengguna (Admin, Dosen, Mahasiswa) masuk menggunakan kredensial (username/email institusi dan kata sandi terenkripsi) dan diarahkan otomatis ke dasbor sesuai perannya.
-* **FR-02 Pembatasan Akses Halaman (RBAC):** Halaman Admin, Dosen, Mahasiswa, dan Guest memiliki tata letak serta menu yang berbeda; pengguna tanpa otorisasi ditolak saat mengakses rute peran lain.
-* **FR-03 Logout & Manajemen Profil:** Pengguna dapat memperbarui informasi kontak/profil dasar dan mengakhiri sesi dengan aman.
 
-### 5.2 Matriks Pengelolaan Data (32 Fungsi CRUD)
-Untuk melampaui syarat minimal **20 fungsi pengelolaan data**, sistem mencakup operasi **Create (Tambah), Read (Lihat), Update (Ubah), dan Delete (Hapus)** pada 8 entitas utama berikut:
+* **FR-01 Login Multi-Peran:** Pengguna (Admin, Dosen, Mahasiswa) masuk menggunakan kredensial institusi dan diarahkan ke dasbor sesuai perannya.
 
-| No | Entitas Data | Atribut Utama | Create (Tambah) | Read (Lihat) | Update (Ubah) | Delete (Hapus) | Aktor Utama |
-| :-: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | **Pengguna & Hak Akses** | Username, password hash, email institusi, peran, status aktif | Tambah akun | Daftar & detail akun | Ubah peran / reset status | Nonaktifkan / hapus akun | Admin |
-| 2 | **Data Mahasiswa** | NIM, nama lengkap, angkatan, no. kontak, minat/keahlian | Tambah profil mhs | Direktori & profil mhs | Ubah biodata / kontak | Hapus data mhs | Admin, Mahasiswa (Update) |
-| 3 | **Data Dosen** | NIP, nama lengkap, bidang keahlian | Tambah profil dosen | Direktori & profil dosen | Ubah bidang keahlian | Hapus data dosen | Admin, Dosen (Update) |
-| 4 | **Proyek Dosen** | Judul penelitian/pengabdian, skema kegiatan, tahun, deskripsi | Buat data proyek | Daftar proyek aktif/arsip | Ubah detail proyek | Hapus proyek | Dosen, Admin |
-| 5 | **Keterlibatan Proyek & Organisasi** | ID proyek/organisasi (Kemakom/UKM/eksternal), peran, rincian kontribusi, durasi | Ajukan riwayat keterlibatan | Riwayat keaktifan mhs | Ubah rincian sebelum validasi | Batalkan / hapus ajuan | Mahasiswa |
-| 6 | **Lomba & Prestasi** | Nama kompetisi, penyelenggara, tingkat (lokal/nasional/internasional), gelar juara, tanggal | Tambah catatan lomba/juara | Daftar prestasi & filter | Ubah detail lomba | Hapus catatan belum sah | Mahasiswa |
-| 7 | **Dokumen Bukti** | Jenis berkas (sertifikat, surat tugas, foto/tautan karya), file path/URL | Unggah berkas bukti | Pratinjau & unduh berkas | Ganti / revisi berkas | Hapus lampiran | Mahasiswa |
-| 8 | **Validasi & Poin Keaktifan** | Status verifikasi dosen, status validasi akhir admin, bobot poin, catatan revisi | Buat log verifikasi | Riwayat status & poin | Ubah status / beri catatan revisi | Reset status validasi | Dosen, Admin |
+* **FR-02 Pembatasan Akses Halaman (RBAC):** Memisahkan rute publik (Guest) dengan rute dasbor internal (Admin, Dosen, Mahasiswa).
 
-*(Total: 8 entitas × 4 operasi dasar = **32 fungsi pengelolaan data**).*
+* **FR-03 Manajemen Profil Publik Mahasiswa:** Mahasiswa dapat mengatur informasi ala profil profesional (headline/minat, deskripsi singkat, daftar keahlian/*skills*, tautan media sosial/GitHub) yang tampil ke publik.
+
+### 5.2 Matriks Pengelolaan Data (28 Fungsi CRUD)
+
+Untuk melampaui syarat minimal **20 fungsi pengelolaan data**, sistem mencakup operasi **Create (Tambah), Read (Lihat), Update (Ubah), dan Delete (Hapus)** pada 7 entitas utama berikut:
+
+| No | Entitas Data | Atribut Utama | Create (Tambah) | Read (Lihat) | Update (Ubah) | Delete (Hapus) | Aktor Utama | 
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
+| 1 | **Pengguna & Hak Akses** | Username, password, email institusi, peran, status aktif | Tambah akun | Daftar & detail akun | Ubah peran / reset status | Nonaktifkan / hapus akun | Admin | 
+| 2 | **Profil & Keahlian Mahasiswa** | NIM, nama, angkatan, bio/headline, kontak | Tambah profil mhs | Profil publik & direktori | Ubah bio, keahlian & kontak | Hapus data mhs | Admin, Mahasiswa (Update) | 
+| 3 | **Data Dosen** | NIP, nama lengkap,no telpon, jabatan | Tambah profil dosen | Daftar dosen | Ubah data dosen | Hapus data dosen | Admin | 
+| 4 | **Pengalaman Proyek** | Judul proyek, jenis (penelitian/pengabdian/mandiri), ID dosen terkait, peran, deskripsi, durasi | Unggah pengalaman proyek | Linimasa proyek di profil | Ubah detail proyek | Hapus proyek | Mahasiswa | 
+| 5 | **Aktivitas Organisasi & Kepanitiaan** | Nama organisasi (Kemakom/UKM/eksternal), jabatan, rincian kontribusi, periode | Tambah pengalaman organisasi | Linimasa organisasi | Ubah detail organisasi | Hapus aktivitas | Mahasiswa | 
+| 6 | **Lomba & Prestasi** | Nama kompetisi, penyelenggara, tingkat, peringkat/juara, tahun, ID dosen pembimbing (opsional) | Tambah catatan prestasi | Etalase prestasi profil | Ubah detail prestasi | Hapus catatan | Mahasiswa | 
+| 7 | **Dokumen Bukti & Log Validasi** | File sertifikat/surat tugas, status validasi dosen, status admin, catatan revisi, poin | Unggah bukti & ajukan validasi | Pratinjau bukti & status *verified* | Verifikasi / beri catatan revisi / ganti file | Hapus lampiran / reset validasi | Mahasiswa (Upload), Dosen & Admin (Validasi) | 
+
+*(Total: 7 entitas × 4 operasi dasar = **28 fungsi pengelolaan data**).*
 
 ### 5.3 Fitur Pendukung Utama
-* **FR-04 Pencarian & Filter Kandidat Mahasiswa (Dosen & Admin):** Pencarian mahasiswa berdasarkan kata kunci keahlian, angkatan, riwayat proyek, atau rekam prestasi untuk kebutuhan rekrutmen asisten penelitian atau delegasi lomba.
-* **FR-05 Ekspor Rekap Portofolio & Laporan:**
-  * **Mahasiswa:** Mengunduh ringkasan aktivitas dan prestasi tervalidasi dalam format siap cetak/PDF untuk keperluan beasiswa atau karier.
-  * **Admin:** Mengunduh rekapitulasi kinerja kemahasiswaan program studi berdasarkan periode/angkatan.
-* **FR-06 Etalase Prestasi & Statistik Publik (Guest & Semua Peran):** Menampilkan daftar prestasi mahasiswa yang telah disahkan (status *Validated*) beserta grafik statistik ringkas keaktifan mahasiswa di halaman publik.
 
----
+* **FR-04 Direktori & Pencarian Talenta Publik (Guest, Dosen, Admin):** Pengunjung umum dan dosen dapat mencari profil mahasiswa berdasarkan kata kunci nama, angkatan, bidang keahlian (*skills*), atau jenis prestasi.
 
-## 6. Alur Kerja Validasi Bertingkat (Core Workflow)
-1. **Pengajuan (Mahasiswa):** Mahasiswa menginput data keterlibatan proyek dosen, organisasi, atau lomba beserta dokumen bukti (sertifikat/surat tugas). Status awal: `Menunggu Verifikasi`.
-2. **Verifikasi Substansi (Dosen — khusus Proyek/Bimbingan Lomba):** Dosen pembimbing memeriksa kesesuaian keterlibatan mahasiswa dan mengubah status menjadi `Terverifikasi Dosen` atau `Perlu Revisi` (disertai catatan).
-3. **Validasi Akhir & Penilaian (Admin):** Admin memeriksa kelengkapan dan keaslian dokumen bukti, menetapkan bobot poin keaktifan, serta mengubah status menjadi `Disahkan`.
-4. **Publikasi & Rekap (Sistem):** Data berstatus `Disahkan` otomatis terakumulasi ke dalam portofolio mahasiswa, laporan prodi, dan etalase prestasi publik.
+* **FR-05 Lencana Terverifikasi (*Verified Badge*):** Setiap item proyek, lomba, atau aktivitas pada profil publik mahasiswa menampilkan indikator status (misalnya: *Terverifikasi oleh Dosen [Nama Dosen]* atau *Disahkan Prodi*) untuk menjamin kredibilitas portofolio di mata publik/perekrut.
 
----
+* **FR-06 Ekspor CV / Rekap Portofolio & Laporan Prodi:**
+
+  * **Mahasiswa:** Mengunduh rangkuman profil dan aktivitas tervalidasi dalam format PDF siap pakai untuk melamar kerja/magang atau beasiswa.
+
+  * **Admin:** Mengunduh rekapitulasi keaktifan dan prestasi mahasiswa program studi per periode.
+
+## 6. Alur Kerja Unggah & Validasi (Core Workflow)
+
+1. **Unggah Aktivitas (Mahasiswa):** Mahasiswa menambahkan pengalaman proyek, organisasi, atau prestasi ke profilnya, mengunggah berkas bukti (sertifikat/dokumentasi), dan memilih **Dosen terkait** (jika proyek/lomba melibatkan bimbingan dosen). Status awal: `Menunggu Validasi`.
+2. **Validasi Dosen (Dosen):** Dosen membuka dasbor validasi yang berisi daftar pengajuan mahasiswa yang menandai namanya, memeriksa bukti, lalu menekan tombol **Setujui (Valid)** atau **Tolak / Minta Revisi** (disertai catatan singkat).
+3. **Pengesahan Administratif & Poin (Admin):** Untuk kegiatan organisasi/lomba mandiri atau pengesahan akhir poin keaktifan prodi, Admin memverifikasi kelengkapan dokumen dan menetapkan bobot poin. Status berubah menjadi `Terverifikasi`.
+4. **Tampil di Profil Publik (Guest):** Semua aktivitas berstatus `Terverifikasi` otomatis mendapatkan lencana *Verified* dan dapat dilihat oleh seluruh masyarakat pada halaman profil publik mahasiswa.
 
 ## 7. Kebutuhan Non-Fungsional & Integrasi Tambahan
-* **Keamanan Data:** Kata sandi wajib disimpan menggunakan algoritma hashing yang aman (misalnya Bcrypt/Argon2); validasi tipe dan ukuran berkas unggahan (PDF/JPG/PNG) untuk mencegah unggahan berbahaya.
-* **Antarmuka Pengguna (UI/UX):** Desain antarmuka bersih, responsif, dan konsisten dengan pemisahan navigasi yang jelas antara halaman publik (Guest) dan dasbor internal (Admin, Dosen, Mahasiswa).
-* **Integrasi API Eksternal (Nilai Tambah):**
-  * Integrasi layanan notifikasi email/WhatsApp gateway untuk memberi tahu mahasiswa ketika status pengajuan divalidasi atau memerlukan revisi.
-  * Atau integrasi API generator dokumen/QR Code untuk verifikasi keaslian lembar rekap portofolio mahasiswa.
 
----
+* **Keamanan Data:** Enkripsi kata sandi (Bcrypt/Argon2), pembatasan hak akses berbasis peran (RBAC), serta validasi format dan ukuran berkas unggahan (PDF/JPG/PNG).
+
+* **Antarmuka Pengguna (UI/UX):** Desain modern menyerupai halaman profil profesional (seperti LinkedIn) dengan tata letak bersih, responsif di perangkat desktop maupun seluler, serta navigasi publik yang mudah diakses.
+
+* **Integrasi API Eksternal (Nilai Tambah):**
+
+  * Integrasi API notifikasi (Email / WhatsApp Gateway) otomatis kepada dosen saat ditandai (*tag*) dalam pengajuan proyek baru, dan kepada mahasiswa saat pengajuannya telah divalidasi.
+
+  * Atau integrasi QR Code / tautan unik (*shareable profile link*) pada halaman profil publik mahasiswa agar mudah dibagikan ke perekrut.
 
 ## 8. Tahapan Pengembangan (Milestones)
-1. **Fase 1 — Perancangan Basis Data & UI:** Pembuatan ERD untuk 8 entitas data dan wireframe untuk 4 peran pengguna.
-2. **Fase 2 — Pengembangan Inti & Autentikasi:** Implementasi sistem login, pembatasan hak akses (RBAC), serta CRUD master data (Pengguna, Mahasiswa, Dosen).
-3. **Fase 3 — Modul Aktivitas, Unggah Bukti & Validasi:** Implementasi pencatatan proyek, lomba, organisasi, unggah berkas, serta alur verifikasi bertingkat Dosen dan Admin.
-4. **Fase 4 — Pencarian Talenta, Etalase Publik & Ekspor Laporan:** Penyelesaian fitur filter kandidat, halaman statistik Guest, ekspor portofolio, dan pengujian fungsional.
+
+1. **Fase 1 — Perancangan Basis Data & UI:** Pembuatan ERD untuk 7 entitas data dan desain antarmuka profil publik ala LinkedIn serta dasbor validasi.
+
+2. **Fase 2 — Pengembangan Inti & Autentikasi:** Implementasi login multi-peran (Admin, Dosen, Mahasiswa), akses terbuka Guest, dan CRUD master pengguna/profil.
+
+3. **Fase 3 — Modul Portofolio Mahasiswa & Validasi Dosen:** Implementasi unggah proyek, organisasi, prestasi, berkas bukti oleh mahasiswa, serta fitur validasi satu klik oleh dosen dan admin.
+
+4. **Fase 4 — Direktori Publik, Pencarian Talenta & Ekspor:** Penyelesaian fitur pencarian profil publik oleh masyarakat, lencana *verified*, ekspor CV/portofolio PDF, dan pengujian sistem.
