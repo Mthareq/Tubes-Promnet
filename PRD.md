@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-**Nama Produk:** Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa Berbasis Web (Platform Portofolio & Rekam Jejak Akademik Ala LinkedIn)
+**Nama Produk:** Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa Berbasis Web (Platform Portofolio & Rekam Jejak Akademik)
 
 **Versi Dokumen:** 1.1
 
@@ -26,7 +26,7 @@ Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa adalah platfo
 
 ### Solusi yang Diusulkan
 
-Menghadirkan platform jejaring portofolio mahasiswa satu pintu bergaya LinkedIn:
+Menghadirkan platform jejaring portofolio mahasiswa satu pintu:
 
 1. **Mahasiswa** menjadi kreator konten portofolionya sendiri (menginput proyek, organisasi, lomba, dan sertifikat).
 2. **Dosen** memberikan stempel kepercayaan (*verified badge*) melalui fitur validasi atas kegiatan/proyek yang melibatkan dirinya.
@@ -36,7 +36,7 @@ Menghadirkan platform jejaring portofolio mahasiswa satu pintu bergaya LinkedIn:
 
 | Tujuan Utama | Indikator Keberhasilan (KPI) | 
 | ----- | ----- | 
-| **Profil Portofolio Publik Ala LinkedIn** | Setiap mahasiswa memiliki halaman profil publik yang menampilkan ringkasan diri, keahlian (*skills*), serta linimasa pengalaman proyek, organisasi, dan prestasi. | 
+| **Profil Portofolio Publik** | Setiap mahasiswa memiliki halaman profil publik yang menampilkan ringkasan diri, keahlian (*skills*), serta linimasa pengalaman proyek, organisasi, dan prestasi. | 
 | **Validasi Kredibel oleh Dosen** | Dosen dapat memverifikasi klaim keterlibatan proyek/bimbingan mahasiswa dengan cepat tanpa dibebani tugas menginput data proyek dari awal. | 
 | **Aksesibilitas Publik (Guest)** | Masyarakat umum, perekrut, dan mitra dapat mencari serta melihat profil dan capaian mahasiswa secara terbuka tanpa perlu login. | 
 | **Kepatuhan Spesifikasi Sistem** | Sistem mengimplementasikan minimal 20 fungsi CRUD, autentikasi multi-peran (4 peran dengan antarmuka berbeda), serta dukungan integrasi API eksternal. | 
@@ -99,7 +99,7 @@ Untuk melampaui syarat minimal **20 fungsi pengelolaan data**, sistem mencakup o
 
 * **Keamanan Data:** Enkripsi kata sandi (Bcrypt/Argon2), pembatasan hak akses berbasis peran (RBAC), serta validasi format dan ukuran berkas unggahan (PDF/JPG/PNG).
 
-* **Antarmuka Pengguna (UI/UX):** Desain modern menyerupai halaman profil profesional (seperti LinkedIn) dengan tata letak bersih, responsif di perangkat desktop maupun seluler, serta navigasi publik yang mudah diakses.
+* **Antarmuka Pengguna (UI/UX):** Desain modern menyerupai halaman profil profesional dengan tata letak bersih, responsif di perangkat desktop maupun seluler, serta navigasi publik yang mudah diakses.
 
 * **Integrasi API Eksternal (Nilai Tambah):**
 
@@ -109,7 +109,7 @@ Untuk melampaui syarat minimal **20 fungsi pengelolaan data**, sistem mencakup o
 
 ## 8. Tahapan Pengembangan (Milestones)
 
-1. **Fase 1 — Perancangan Basis Data & UI:** Pembuatan ERD untuk 7 entitas data dan desain antarmuka profil publik ala LinkedIn serta dasbor validasi.
+1. **Fase 1 — Perancangan Basis Data & UI:** Pembuatan ERD untuk 7 entitas data dan desain antarmuka profil publik serta dasbor validasi.
 
 2. **Fase 2 — Pengembangan Inti & Autentikasi:** Implementasi login multi-peran (Admin, Dosen, Mahasiswa), akses terbuka Guest, dan CRUD master pengguna/profil.
 
