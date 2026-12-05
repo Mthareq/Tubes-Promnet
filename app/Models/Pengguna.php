@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Authenticatable
+class Pengguna extends Authenticatable
 {
     protected $table = 'pengguna';
 
@@ -20,11 +20,8 @@ class User extends Authenticatable
         'password',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-            'status_aktif' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'password' => 'hashed',
+        'status_aktif' => 'boolean',
+    ];
 }
