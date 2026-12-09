@@ -34,4 +34,17 @@ class Proyek extends Model
     {
         return $this->morphOne(Validasi::class, 'validatable');
     }
+
+    /**
+     * Label jenis proyek yang ramah pengguna.
+     */
+    public function jenisLabel(): string
+    {
+        return match ($this->jenis) {
+            'penelitian' => 'Proyek Penelitian',
+            'pengabdian' => 'Pengabdian Masyarakat',
+            'mandiri' => 'Proyek Mandiri',
+            default => 'Proyek',
+        };
+    }
 }

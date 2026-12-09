@@ -26,4 +26,27 @@ class Organisasi extends Model
     {
         return $this->morphOne(Validasi::class, 'validatable');
     }
+
+    /**
+     * Ambil label lingkup dari rincian_kontribusi bila tersimpan dengan prefix "Kategori: ...".
+     */
+    public function lingkupLabel(): string
+    {
+        $teks = (string) ($this->rincian_kontribusi ?? '');
+        if (preg_match('/^Kategori:\s*(.+)$/m', $teks, $cocok)) {
+            return trim($cocok[1]);
+        }
+
+        return 'Organisasi & Kepanitiaan';
+    }
+
+    /**
+     * Ambil rincian kontribusi tanpa baris prefix "Kategori: ...".
+     */
+    public function kontribusiBersih(): string
+    {
+        $teks = (string) ($this->rincian_kontribusi ?? '');
+
+        return trim((string) preg_replace('/^Kategori:\s*.+(\r?\n)?/m', '', $teks));
+    }
 }

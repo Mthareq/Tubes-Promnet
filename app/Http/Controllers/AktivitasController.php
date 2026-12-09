@@ -41,12 +41,15 @@ class AktivitasController extends Controller
             'file_bukti.max' => 'Ukuran bukti maksimal 5 MB.',
         ]);
 
-        $mahasiswa = Mahasiswa::query()->where('pengguna_id', Auth::id())->first();
-        if (! $mahasiswa) {
-            return back()->withInput()->withErrors([
-                'kategori' => 'Data profil mahasiswa belum tersedia. Lengkapi profil terlebih dahulu.',
-            ]);
-        }
+        $user = Auth::user();
+        $mahasiswa = Mahasiswa::query()->firstOrCreate(
+            ['pengguna_id' => $user->id],
+            [
+                'nim' => $user->username ?: 'MHS-'.$user->id,
+                'nama' => $user->username ?: 'Mahasiswa',
+                'angkatan' => (int) date('Y'),
+            ]
+        );
 
         $berlangsung = $request->boolean('berlangsung');
         $mandiri = $request->boolean('mandiri');

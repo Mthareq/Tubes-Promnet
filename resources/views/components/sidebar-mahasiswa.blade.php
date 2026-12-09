@@ -12,10 +12,10 @@
 --}}
 @props([
     'active' => null,
+    'force' => false,
 ])
 
-@auth
-@if (auth()->user()->peran === 'mahasiswa')
+@if ($force || (auth()->check() && auth()->user()->peran === 'mahasiswa'))
 @php
     $icons = [
         'dashboard' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -190,4 +190,3 @@
     </aside>
 </div>
 @endif
-@endauth

@@ -32,32 +32,24 @@ class LoginController extends Controller
         ]);
 
         $user = User::where('email_institusi', $credentials['email_institusi'])->first();
-        if ($user !== null && ! Hash::isHashed($user->getAuthPassword())) {
-            if (! hash_equals($user->getAuthPassword(), $credentials['password'])) {
-                return back()->withErrors([
-                    'email_institusi' => 'Email institusi atau kata sandi yang Anda masukkan salah.',
-                ])->withInput($request->only('email_institusi', 'remember'));
-            }
 
-            $user->password = Hash::make($credentials['password']);
-            $user->save();
-        }
+        $passwordMatches = $user !== null && (
+            Hash::isHashed($user->getAuthPassword())
+                ? Hash::check($credentials['password'], $user->getAuthPassword())
+                : hash_equals((string) $user->getAuthPassword(), $credentials['password'])
+        );
 
-        if (Auth::attempt([
-            'email_institusi' => $credentials['email_institusi'],
-            'password' => $credentials['password'],
-        ], $request->boolean('remember'))) {
-            if (! Auth::user()->status_aktif) {
-                Auth::logout();
-
+        if ($passwordMatches) {
+            if (! $user->status_aktif) {
                 return back()->withErrors([
                     'email_institusi' => 'Akun Anda tidak aktif. Hubungi administrator.',
                 ])->withInput($request->only('email_institusi', 'remember'));
             }
 
+            Auth::login($user, $request->boolean('remember'));
             $request->session()->regenerate();
 
-            return redirect()->intended($this->dashboardFor(Auth::user()->peran));
+            return redirect()->intended($this->dashboardFor($user->peran));
         }
 
         return back()->withErrors([
