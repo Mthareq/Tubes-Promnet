@@ -32,4 +32,19 @@ class Dosen extends Model
     {
         return $this->hasMany(Lomba::class, 'dosen_id');
     }
+
+    /**
+     * Hitung jumlah aktivitas tervalidasi dan menunggu milik dosen.
+     */
+    public function ringkasanValidasi(): array
+    {
+        $aktivitas = collect()
+            ->merge($this->proyek)
+            ->merge($this->lomba);
+
+        return [
+            'tervalidasi' => $aktivitas->filter(fn ($row) => $row->validasi?->status_dosen === 'disetujui')->count(),
+            'menunggu' => $aktivitas->filter(fn ($row) => ($row->validasi?->status_dosen ?? 'menunggu') === 'menunggu')->count(),
+        ];
+    }
 }

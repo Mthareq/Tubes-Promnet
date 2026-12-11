@@ -64,7 +64,17 @@ class DosenDashboardController extends Controller
         try {
             DB::connection()->getPdo();
 
+            $user = Auth::user();
             $dosen = Dosen::query()->where('pengguna_id', Auth::id())->first();
+            if (! $dosen && $user && $user->peran === 'dosen') {
+                $dosen = Dosen::query()->firstOrCreate(
+                    ['pengguna_id' => $user->id],
+                    [
+                        'nip' => $user->username ?: 'DSN-'.$user->id,
+                        'nama_lengkap' => $user->username ?: 'Dosen Validator',
+                    ]
+                );
+            }
             if (! $dosen) {
                 return $data;
             }
@@ -76,14 +86,15 @@ class DosenDashboardController extends Controller
 
             foreach ($this->types() as $slug => $type) {
                 $rows = $type['model']::query()
-                    ->where('dosen_id', $dosen->id)
+                    ->where(function ($q) use ($dosen): void {
+                        $q->where('dosen_id', $dosen->id)
+                            ->orWhereNull('dosen_id');
+                    })
                     ->with(['mahasiswa', 'dosen'])
                     ->orderByDesc('id')
                     ->get();
 
                 foreach ($rows as $row) {
-                    $mahasiswaIds->push($row->mahasiswa_id);
-
                     $validasi = Validasi::query()
                         ->where('validatable_type', $type['model'])
                         ->where('validatable_id', $row->id)
@@ -91,6 +102,11 @@ class DosenDashboardController extends Controller
                         ->first();
 
                     $statusValidasi = $validasi?->status_dosen ?? 'menunggu';
+                    if ($statusValidasi === 'tidak_perlu') {
+                        continue;
+                    }
+
+                    $mahasiswaIds->push($row->mahasiswa_id);
                     if ($statusValidasi === 'disetujui') {
                         $statusKey = 'disetujui';
                         $statusTeks = 'Sudah Divalidasi';
@@ -181,9 +197,20 @@ class DosenDashboardController extends Controller
     {
         $model = $this->types()[$slug]['model'] ?? null;
         $dosen = Dosen::query()->where('pengguna_id', Auth::id())->first();
+        $aktivitas = $model
+            ? $model::query()->where('id', $aktivitasId)->where(function ($q) use ($dosen): void {
+                if ($dosen) {
+                    $q->where('dosen_id', $dosen->id)->orWhereNull('dosen_id');
+                }
+            })->first()
+            : null;
 
-        if (! $model || ! $dosen || ! $model::query()->where('id', $aktivitasId)->where('dosen_id', $dosen->id)->exists()) {
+        if (! $model || ! $dosen || ! $aktivitas) {
             return back()->withErrors('Pengajuan tidak ditemukan.');
+        }
+
+        if ($aktivitas->dosen_id === null) {
+            $aktivitas->update(['dosen_id' => $dosen->id]);
         }
 
         $validasi = Validasi::query()
@@ -218,9 +245,20 @@ class DosenDashboardController extends Controller
 
         $model = $this->types()[$slug]['model'] ?? null;
         $dosen = Dosen::query()->where('pengguna_id', Auth::id())->first();
+        $aktivitas = $model
+            ? $model::query()->where('id', $aktivitasId)->where(function ($q) use ($dosen): void {
+                if ($dosen) {
+                    $q->where('dosen_id', $dosen->id)->orWhereNull('dosen_id');
+                }
+            })->first()
+            : null;
 
-        if (! $model || ! $dosen || ! $model::query()->where('id', $aktivitasId)->where('dosen_id', $dosen->id)->exists()) {
+        if (! $model || ! $dosen || ! $aktivitas) {
             return back()->withErrors('Pengajuan tidak ditemukan.');
+        }
+
+        if ($aktivitas->dosen_id === null) {
+            $aktivitas->update(['dosen_id' => $dosen->id]);
         }
 
         $validasi = Validasi::query()

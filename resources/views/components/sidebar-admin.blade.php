@@ -35,7 +35,7 @@
     $menu = [
         [
             'key' => 'dashboard',
-            'label' => 'Dashboard Overview',
+            'label' => 'Dashboard',
             'route' => 'admin.dashboard',
             'url' => 'admin/dashboard',
             'pattern' => ['admin/dashboard*'],
@@ -44,7 +44,6 @@
         [
             'key' => 'pengguna',
             'label' => 'Manajemen Pengguna',
-            'sub' => 'Akun & Hak Akses',
             'route' => 'admin.pengguna',
             'url' => 'admin/manajemen-pengguna',
             'pattern' => ['admin/manajemen-pengguna*', 'admin/pengguna*'],
@@ -52,7 +51,7 @@
         ],
         [
             'key' => 'mahasiswa',
-            'label' => 'Data Master Mahasiswa',
+            'label' => 'Data Mahasiswa',
             'route' => 'admin.mahasiswa',
             'url' => 'admin/data-master-mahasiswa',
             'pattern' => ['admin/data-master-mahasiswa*', 'admin/master-mahasiswa*'],
@@ -60,7 +59,7 @@
         ],
         [
             'key' => 'dosen',
-            'label' => 'Data Master Dosen',
+            'label' => 'Data Dosen',
             'route' => 'admin.dosen',
             'url' => 'admin/data-master-dosen',
             'pattern' => ['admin/data-master-dosen*', 'admin/master-dosen*'],
@@ -77,7 +76,7 @@
         ],
         [
             'key' => 'laporan',
-            'label' => 'Rekap & Laporan Prodi',
+            'label' => 'Rekap Laporan',
             'route' => 'admin.laporan',
             'url' => 'admin/rekap-laporan',
             'pattern' => ['admin/rekap-laporan*', 'admin/laporan*'],
@@ -180,7 +179,7 @@
                     </span>
                 </div>
 
-                <form method="POST" action="{{ route('logout') }}" class="mt-4">
+                <form method="POST" action="{{ route('logout') }}" class="mt-4" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari akun SIPKPM?')">
                     @csrf
                     <button type="submit"
                             class="flex h-[38px] w-full items-center justify-center gap-3 rounded-xl bg-navy/40 text-sm font-medium text-white transition-colors hover:bg-navy/60">

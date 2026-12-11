@@ -34,4 +34,18 @@ class Lomba extends Model
     {
         return $this->morphOne(Validasi::class, 'validatable');
     }
+
+    /**
+     * Label tingkat kompetisi yang ramah pengguna.
+     */
+    public function tingkatLabel(): string
+    {
+        return match ($this->tingkat) {
+            'lokal' => 'Tingkat Lokal / Kampus',
+            'regional' => 'Tingkat Wilayah',
+            'nasional' => 'Tingkat Nasional',
+            'internasional' => 'Tingkat Internasional',
+            default => ucfirst((string) $this->tingkat),
+        };
+    }
 }

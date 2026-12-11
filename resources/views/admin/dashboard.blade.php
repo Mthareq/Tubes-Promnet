@@ -237,7 +237,11 @@
                                     <p class="mt-1 text-[11px] text-muted">{{ $row['jenis'] }}</p>
                                 </td>
                                 <td class="px-3 py-4">
-                                    <span class="inline-flex rounded-full bg-sky/30 px-2 py-1 text-[10px] font-semibold text-brand">Disetujui Dosen</span>
+                                    @if (($row['status_dosen'] ?? '') === 'tidak_perlu')
+                                        <span class="inline-flex rounded-full bg-cream px-2 py-1 text-[10px] font-semibold text-ink">Mandiri / Organisasi</span>
+                                    @else
+                                        <span class="inline-flex rounded-full bg-sky/30 px-2 py-1 text-[10px] font-semibold text-brand">Disetujui Dosen</span>
+                                    @endif
                                 </td>
                                 <td class="px-3 py-4">
                                     @if ($row['file_bukti'] !== '')

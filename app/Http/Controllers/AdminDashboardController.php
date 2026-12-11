@@ -90,11 +90,11 @@ class AdminDashboardController extends Controller
             DB::connection()->getPdo();
 
             $data['totalMahasiswa'] = Mahasiswa::whereHas('pengguna', function ($q) {
-                $q->where('status_aktif', true);
+                $q->where('peran', 'mahasiswa')->where('status_aktif', true);
             })->count();
 
             $data['totalDosen'] = Dosen::whereHas('pengguna', function ($q) {
-                $q->where('status_aktif', true);
+                $q->where('peran', 'dosen')->where('status_aktif', true);
             })->count();
 
             $data['angkatan'] = Mahasiswa::query()
@@ -175,7 +175,7 @@ class AdminDashboardController extends Controller
                     }
                 }
 
-                if ($validasi->status_dosen === 'disetujui' && (int) $validasi->poin === 0) {
+                if (in_array($validasi->status_dosen, ['disetujui', 'tidak_perlu'], true) && (int) $validasi->poin === 0) {
                     $data['menungguAdmin']++;
 
                     $antrean->push([
@@ -252,6 +252,7 @@ class AdminDashboardController extends Controller
         $poin = (int) $request->input('poin', self::POIN_DEFAULT);
 
         $validasi->update([
+            'status_dosen' => 'disetujui',
             'poin' => $poin > 0 ? $poin : self::POIN_DEFAULT,
         ]);
 
@@ -271,6 +272,7 @@ class AdminDashboardController extends Controller
 
         $validasi->update([
             'status_dosen' => 'revisi',
+            'poin' => 0,
             'catatan_revisi' => $valid['catatan_revisi'],
         ]);
 

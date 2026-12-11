@@ -53,7 +53,7 @@
         ],
         [
             'key' => 'organisasi',
-            'label' => 'Organisasi & Kepanitiaan',
+            'label' => 'Organisasi',
             'route' => 'mahasiswa.organisasi',
             'url' => 'mahasiswa/organisasi',
             'pattern' => ['mahasiswa/organisasi*'],
@@ -61,7 +61,7 @@
         ],
         [
             'key' => 'lomba',
-            'label' => 'Lomba & Prestasi',
+            'label' => 'Prestasi',
             'route' => 'mahasiswa.lomba',
             'url' => 'mahasiswa/lomba',
             'pattern' => ['mahasiswa/lomba*'],
@@ -69,7 +69,7 @@
         ],
         [
             'key' => 'validasi',
-            'label' => 'Status Validasi & Revisi',
+            'label' => 'Status Validasi',
             'badge' => '2',
             'route' => 'mahasiswa.validasi',
             'url' => 'mahasiswa/validasi',
@@ -175,7 +175,7 @@
                     </svg>
                 </a>
 
-                <form method="POST" action="{{ route('logout') }}">
+                <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari akun SIPKPM?')">
                     @csrf
                     <button type="submit"
                             class="flex h-[38px] w-full items-center justify-center gap-3 rounded-xl bg-navy/40 text-xs font-medium text-white transition-colors hover:bg-navy/60">

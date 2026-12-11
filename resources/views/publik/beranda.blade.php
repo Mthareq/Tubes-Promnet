@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    @include('components.header')
+    <title>Direktori Talenta Mahasiswa — SIPKPM</title>
+    <style>
+        @keyframes heroFloatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-10px) translateX(6px); }
+        }
+        @keyframes heroPulseNode {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+        @keyframes heroDashFlow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -120; }
+        }
+        .hero-vector-float {
+            animation: heroFloatSlow 9s ease-in-out infinite;
+        }
+        .hero-vector-dash {
+            stroke-dasharray: 12 10;
+            animation: heroDashFlow 14s linear infinite;
+        }
+        .hero-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heroPulseNode 4s ease-in-out infinite;
+        }
+        .hero-node-pulse-delay {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: heroPulseNode 4s ease-in-out 1.8s infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-vector-float,
+            .hero-vector-dash,
+            .hero-node-pulse,
+            .hero-node-pulse-delay {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-cream font-sans text-ink antialiased">
+    <x-navbar active="beranda" />
+
+    @php
+        $profilPublikBase = \Illuminate\Support\Facades\Route::has('publik.profil-mahasiswa')
+            ? route('publik.profil-mahasiswa')
+            : url('publik/profil-mahasiswa');
+    @endphp
+
+    {{-- Hero Direktori Talenta --}}
+    <section class="relative flex min-h-[340px] items-center overflow-hidden bg-gradient-to-br from-brand via-brand-dark to-navy pb-14 text-white">
+        {{-- Animated Vector Background --}}
+        <div class="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+            <svg class="hero-vector-float h-full w-full" viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="hero-vector-dash" d="M-40 110 L260 210 L580 95 L920 220 L1240 115 L1480 190" stroke="#8ECDDD" stroke-width="2"/>
+                <path class="hero-vector-dash" d="M-40 270 L210 370 L520 250 L860 360 L1180 245 L1480 340" stroke="#8ECDDD" stroke-width="2"/>
+                <path d="M180 -20 L180 500 M480 -20 L480 500 M820 -20 L820 500 M1140 -20 L1140 500" stroke="#8ECDDD" stroke-width="1.2" stroke-opacity="0.4"/>
+                <circle class="hero-node-pulse" cx="260" cy="210" r="6" fill="#8ECDDD"/>
+                <circle class="hero-node-pulse-delay" cx="580" cy="95" r="7" fill="#FFCC70"/>
+                <circle class="hero-node-pulse" cx="920" cy="220" r="6" fill="#8ECDDD"/>
+                <circle class="hero-node-pulse-delay" cx="1240" cy="115" r="8" fill="#FFCC70"/>
+                <circle class="hero-node-pulse-delay" cx="520" cy="250" r="6" fill="#8ECDDD"/>
+                <circle class="hero-node-pulse" cx="860" cy="360" r="7" fill="#FFCC70"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-12 lg:px-8 lg:py-14">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-ice">
+                    <span class="h-2 w-2 rounded-full bg-gold"></span>
+                    Direktori Talenta Terverifikasi • Pendidikan Ilmu Komputer
+                </span>
+
+                <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                    Temukan Rekam Jejak &amp; Portofolio Mahasiswa Terbaik
+                </h1>
+
+                <p class="mt-3 text-sm leading-relaxed text-ice/90 sm:text-base">
+                    Jelajahi proyek penelitian, pengabdian, keaktifan organisasi, serta prestasi lomba mahasiswa yang telah divalidasi oleh dosen dan disahkan oleh program studi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main id="direktori" class="relative z-20 mx-auto -mt-10 max-w-7xl space-y-6 px-5 pb-8 lg:px-8">
+        @if ($dbError)
+            <div class="rounded-xl border border-gold bg-white px-4 py-3 text-xs text-ink shadow-card">
+                Database belum dapat diakses. Menampilkan direktori talenta kosong.
+            </div>
+        @endif
+
+        {{-- Ringkasan Statistik Publik (4 Grid) --}}
+        <section id="statistik" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice text-brand">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_talenta']) }} Mahasiswa Terdaftar</p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Direktori talenta aktif Pendidikan Ilmu Komputer</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice/80 text-brand">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_terverifikasi']) }} Aktivitas Terverifikasi</p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Divalidasi langsung oleh dosen pembimbing &amp; prodi</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/25 text-[#9a6700]">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                        <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_prestasi']) }} Prestasi &amp; Lomba Sah</p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Rekam jejak kompetisi mahasiswa teruji</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/25 text-brand">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_poin']) }} Poin Keaktifan</p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Akumulasi poin aktivitas tervalidasi program studi</p>
+                </div>
+            </div>
+        </section>
+
+        {{-- Search & Filter Bar --}}
+        <section class="rounded-2xl border border-line bg-white p-3.5 shadow-card">
+            <form method="GET" action="{{ route('publik.beranda') }}" class="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+                <input type="hidden" name="keahlian" value="{{ $filters['keahlian'] }}">
+                <input type="hidden" name="sort" value="{{ $filters['sort'] }}">
+
+                <div class="relative flex-1">
+                    <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+                    </svg>
+                    <input type="search" name="q" value="{{ $filters['q'] }}"
+                           placeholder="Cari nama mahasiswa, keahlian (misal: React, UI/UX, Python), atau prestasi..."
+                           class="h-11 w-full rounded-xl border border-sky/80 bg-white pl-10 pr-4 text-xs text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-sky/40">
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 sm:flex-nowrap">
+                    <select name="angkatan" onchange="this.form.submit()"
+                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand">
+                        <option value="">Semua Angkatan</option>
+                        @foreach ($angkatanList as $thn)
+                            <option value="{{ $thn }}" @selected((string) $filters['angkatan'] === (string) $thn)>Angkatan {{ $thn }}</option>
+                        @endforeach
+                    </select>
+
+                    <select name="kategori" onchange="this.form.submit()"
+                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand">
+                        <option value="">Kategori Capaian</option>
+                        <option value="proyek" @selected($filters['kategori'] === 'proyek')>Memiliki Proyek Terverifikasi</option>
+                        <option value="organisasi" @selected($filters['kategori'] === 'organisasi')>Aktif Organisasi</option>
+                        <option value="lomba" @selected($filters['kategori'] === 'lomba')>Memiliki Prestasi Lomba</option>
+                    </select>
+
+                    <button type="submit"
+                            class="h-11 shrink-0 rounded-xl bg-brand px-7 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-dark">
+                        Cari Talenta
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        {{-- Keahlian Populer Pills --}}
+        <section class="flex flex-wrap items-center gap-2">
+            <span class="mr-1 text-xs font-medium text-muted">Keahlian Populer:</span>
+            <a href="{{ route('publik.beranda', array_merge($filters, ['keahlian' => ''])) }}"
+                class="rounded-full px-4 py-1.5 text-xs font-semibold no-underline transition {{ $filters['keahlian'] === '' ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
+                Semua ({{ number_format($stats['total_talenta']) }})
+            </a>
+
+            @foreach ($skillPopuler as $skill)
+                <?php $isSkillActive = mb_strtolower($filters['keahlian']) === mb_strtolower($skill); ?>
+                <a href="{{ route('publik.beranda', array_merge($filters, ['keahlian' => $isSkillActive ? '' : $skill])) }}"
+                    class="rounded-full px-4 py-1.5 text-xs font-medium no-underline transition {{ $isSkillActive ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
+                    {{ $skill }}
+                </a>
+            @endforeach
+
+            @if ($filters['q'] !== '' || $filters['angkatan'] !== '' || $filters['keahlian'] !== '' || $filters['kategori'] !== '')
+                <a href="{{ route('publik.beranda') }}"
+                    class="ml-auto text-xs font-semibold text-brand no-underline hover:underline">
+                    Reset Filter
+                </a>
+            @endif
+        </section>
+
+        {{-- Header Daftar Profil & Urutan --}}
+        @php
+            $jumlahTampil = $talenta instanceof \Illuminate\Pagination\LengthAwarePaginator
+                ? $talenta->total()
+                : count($talenta);
+        @endphp
+        <section class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <h2 class="font-display text-lg font-bold text-ink">
+                Menampilkan {{ number_format($jumlahTampil) }} Profil Mahasiswa
+            </h2>
+
+            <form method="GET" action="{{ route('publik.beranda') }}">
+                <input type="hidden" name="q" value="{{ $filters['q'] }}">
+                <input type="hidden" name="angkatan" value="{{ $filters['angkatan'] }}">
+                <input type="hidden" name="kategori" value="{{ $filters['kategori'] }}">
+                <input type="hidden" name="keahlian" value="{{ $filters['keahlian'] }}">
+
+                <select name="sort" onchange="this.form.submit()"
+                        class="h-10 rounded-xl border border-line bg-white px-3.5 text-xs font-medium text-ink shadow-sm outline-none focus:border-brand">
+                    <option value="poin_desc" @selected($filters['sort'] === 'poin_desc')>Urutkan: Poin Tertinggi</option>
+                    <option value="terverifikasi_desc" @selected($filters['sort'] === 'terverifikasi_desc')>Urutkan: Terverifikasi Terbanyak</option>
+                    <option value="nama_asc" @selected($filters['sort'] === 'nama_asc')>Urutkan: Nama (A-Z)</option>
+                    <option value="angkatan_desc" @selected($filters['sort'] === 'angkatan_desc')>Urutkan: Angkatan Terbaru</option>
+                </select>
+            </form>
+        </section>
+
+        {{-- Grid Kartu Talenta Mahasiswa --}}
+        <section class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            @forelse ($talenta as $t)
+                @php
+                    $initial = collect(explode(' ', trim($t['nama'])))
+                        ->filter()
+                        ->take(2)
+                        ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
+                        ->implode('');
+                    $skillsTampil = array_slice($t['skills'], 0, 4);
+                    $sisaSkills = max(0, count($t['skills']) - 4);
+                @endphp
+
+                <article class="flex flex-col justify-between overflow-hidden rounded-card border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-sky">
+                    <div>
+                        <div class="flex h-20 items-start justify-between bg-gradient-to-r from-brand to-sky p-4">
+                            <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
+                                Angkatan {{ $t['angkatan'] }}
+                            </span>
+                            @if ($t['terverifikasi_total'] > 0)
+                                <span class="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold text-[#271900]">
+                                    &#10003; Verified
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="-mt-9 px-6">
+                            <div class="grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-gold bg-white font-display text-lg font-bold text-brand shadow-card">
+                                {{ $initial ?: 'MH' }}
+                            </div>
+
+                            <h2 class="mt-3 font-display text-lg font-bold text-ink">{{ $t['nama'] }}</h2>
+                            <p class="text-[11px] font-medium text-muted">NIM {{ $t['nim'] }} • Pendidikan Ilmu Komputer</p>
+
+                            <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-ink">
+                                {{ $t['headline'] }}
+                            </p>
+
+                            @if (count($skillsTampil) > 0)
+                                <div class="mt-3 flex flex-wrap gap-1.5">
+                                    @foreach ($skillsTampil as $skill)
+                                        <span class="rounded-full bg-gold/80 px-2.5 py-0.5 text-[10px] font-medium text-[#271900]">{{ $skill }}</span>
+                                    @endforeach
+                                    @if ($sisaSkills > 0)
+                                        <span class="text-[10px] font-semibold text-muted">+{{ $sisaSkills }}</span>
+                                    @endif
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="mt-5 border-t border-line px-6 py-4">
+                        <div class="flex items-center justify-between text-[11px] text-muted">
+                            <span>{{ $t['proyek_count'] }} Proyek • {{ $t['organisasi_count'] }} Org • {{ $t['lomba_count'] }} Lomba</span>
+                            <span class="rounded-full bg-gold px-2.5 py-0.5 font-bold text-[#271900]">
+                                {{ $t['total_poin'] }} Poin
+                            </span>
+                        </div>
+
+                        <a href="{{ $profilPublikBase }}?nim={{ urlencode((string) $t['nim']) }}"
+                           class="mt-3 flex h-9 w-full items-center justify-center rounded-xl border border-brand bg-white text-xs font-semibold text-brand no-underline transition hover:bg-brand hover:text-white">
+                            Lihat Portofolio Publik
+                        </a>
+                    </div>
+                </article>
+            @empty
+                <div class="rounded-card border border-line bg-white p-12 text-center shadow-card md:col-span-2 xl:col-span-3">
+                    <p class="text-sm text-muted">Belum ada talenta mahasiswa yang sesuai dengan filter pencarian.</p>
+                </div>
+            @endforelse
+        </section>
+
+        @if ($talenta instanceof \Illuminate\Pagination\LengthAwarePaginator && $talenta->total() > 0)
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white px-6 py-4 text-xs text-muted shadow-card">
+                <p>
+                    Menampilkan {{ $talenta->firstItem() }}–{{ $talenta->lastItem() }} dari {{ number_format($talenta->total()) }} talenta
+                </p>
+                <div>
+                    {{ $talenta->links() }}
+                </div>
+            </div>
+        @endif
+    </main>
+
+    {{-- Tentang SIPKPM Footer Section --}}
+    <footer id="tentang" class="mt-12 border-t border-line bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center lg:px-8">
+            <div>
+                <p class="font-jakarta text-sm font-bold text-brand">SIPKPM — Pendidikan Ilmu Komputer</p>
+                <p class="mt-1 max-w-xl">
+                    Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa. Seluruh portofolio yang tampil telah melalui verifikasi dosen pembimbing dan pengesahan program studi.
+                </p>
+            </div>
+            <p class="shrink-0">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
+        </div>
+    </footer>
+</body>
+</html>

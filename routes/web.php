@@ -2,18 +2,27 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\DirektoriTalentaController;
 use App\Http\Controllers\DosenDashboardController;
 use App\Http\Controllers\LaporanProdiController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LombaController;
 use App\Http\Controllers\MahasiswaDashboardController;
 use App\Http\Controllers\ManajemenPenggunaController;
 use App\Http\Controllers\MasterDosenController;
 use App\Http\Controllers\MasterMahasiswaController;
 use App\Http\Controllers\OrganisasiController;
+use App\Http\Controllers\ProfilDosenController;
 use App\Http\Controllers\ProfilMahasiswaController;
+use App\Http\Controllers\ProfilPublikController;
 use App\Http\Controllers\ProyekController;
+use App\Http\Controllers\RiwayatValidasiController;
+use App\Http\Controllers\StatistikProdiController;
+use App\Http\Controllers\StatusValidasiController;
+use App\Http\Controllers\TentangController;
 use App\Http\Controllers\ValidasiPoinController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DosenValidasiPoin;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +38,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('auth.login');
 });
+
+Route::get('/direktori-talenta', [DirektoriTalentaController::class, 'index'])->name('publik.beranda');
+Route::get('/statistik-capaian-prodi', [StatistikProdiController::class, 'index'])->name('publik.statistik');
+Route::get('/tentang-sipkpm', [TentangController::class, 'index'])->name('publik.tentang');
+Route::get('/publik/profil-mahasiswa', [ProfilPublikController::class, 'show'])->name('publik.profil-mahasiswa');
 
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
@@ -81,6 +95,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/dosen/dashboard', [DosenDashboardController::class, 'index'])->name('dosen.dashboard');
     Route::post('/dosen/validasi/{slug}/{aktivitas}/setujui', [DosenDashboardController::class, 'setujui'])->name('dosen.validasi.setujui');
     Route::post('/dosen/validasi/{slug}/{aktivitas}/revisi', [DosenDashboardController::class, 'revisi'])->name('dosen.validasi.revisi');
+    Route::get('/dosen/riwayat', [RiwayatValidasiController::class, 'index'])->name('dosen.riwayat');
+    Route::get('/dosen/riwayat/export', [RiwayatValidasiController::class, 'export'])->name('dosen.riwayat.export');
+    Route::get('/dosen/profil', [ProfilDosenController::class, 'index'])->name('dosen.profil');
+    Route::put('/dosen/profil', [ProfilDosenController::class, 'update'])->name('dosen.profil.update');
+    Route::get('/dosen/validasi-poin', [DosenValidasiPoin::class, 'index'])->name('dosen.validasi-poin');
+Route::get('/dosen/validasi-poin/export', [DosenValidasiPoin::class, 'export'])->name('dosen.validasi-poin.export');
+Route::post('/dosen/validasi-poin/{validasi}/sahkan', [DosenValidasiPoin::class, 'sahkan'])->name('dosen.validasi-poin.sahkan');
+Route::post('/dosen/validasi-poin/{validasi}/revisi', [DosenValidasiPoin::class, 'revisi'])->name('dosen.validasi-poin.revisi');
+
     Route::get('/mahasiswa/dashboard', [MahasiswaDashboardController::class, 'index'])->name('mahasiswa.dashboard');
     Route::get('/mahasiswa/profil', [ProfilMahasiswaController::class, 'index'])->name('mahasiswa.profil');
     Route::put('/mahasiswa/profil', [ProfilMahasiswaController::class, 'update'])->name('mahasiswa.profil.update');
@@ -95,5 +118,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/mahasiswa/organisasi/{organisasi}/edit', [OrganisasiController::class, 'edit'])->name('mahasiswa.organisasi.edit');
     Route::put('/mahasiswa/organisasi/{organisasi}', [OrganisasiController::class, 'update'])->name('mahasiswa.organisasi.update');
     Route::delete('/mahasiswa/organisasi/{organisasi}', [OrganisasiController::class, 'destroy'])->name('mahasiswa.organisasi.destroy');
+    Route::get('/mahasiswa/lomba', [LombaController::class, 'index'])->name('mahasiswa.lomba');
+    Route::post('/mahasiswa/lomba', [LombaController::class, 'store'])->name('mahasiswa.lomba.store');
+    Route::get('/mahasiswa/lomba/{lomba}/edit', [LombaController::class, 'edit'])->name('mahasiswa.lomba.edit');
+    Route::put('/mahasiswa/lomba/{lomba}', [LombaController::class, 'update'])->name('mahasiswa.lomba.update');
+    Route::delete('/mahasiswa/lomba/{lomba}', [LombaController::class, 'destroy'])->name('mahasiswa.lomba.destroy');
+    Route::get('/mahasiswa/validasi', [StatusValidasiController::class, 'index'])->name('mahasiswa.validasi');
+    Route::post('/mahasiswa/validasi/{validasi}/resubmit', [StatusValidasiController::class, 'resubmit'])->name('mahasiswa.validasi.resubmit');
     Route::post('/mahasiswa/aktivitas', [AktivitasController::class, 'store'])->name('mahasiswa.aktivitas.store');
 });

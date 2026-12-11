@@ -21,12 +21,14 @@
         'dashboard' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
         'riwayat' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'direktori' => '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4"/>',
+        'validasi' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/>',
+        'profil' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     ];
 
     $menu = [
         [
             'key' => 'dashboard',
-            'label' => 'Dashboard & Antrean Validasi',
+            'label' => 'Dashboard',
             'badge' => '5',
             'route' => 'dosen.dashboard',
             'url' => 'dosen/dashboard',
@@ -34,19 +36,35 @@
             'icon' => 'dashboard',
         ],
         [
+            'key' => 'profil',
+            'label' => 'Profil Dosen',
+            'route' => 'dosen.profil',
+            'url' => 'dosen/profil',
+            'pattern' => ['dosen/profil*'],
+            'icon' => 'profil',
+        ],
+        [
             'key' => 'riwayat',
-            'label' => 'Riwayat & Rekap Tervalidasi',
+            'label' => 'Riwayat',
             'route' => 'dosen.riwayat',
             'url' => 'dosen/riwayat',
             'pattern' => ['dosen/riwayat*'],
             'icon' => 'riwayat',
         ],
         [
+            'key' => 'validasi',
+            'label' => 'Validasi & Poin Keaktifan',
+            'route' => 'dosen.validasi-poin',
+            'url' => 'dosen/validasi-poin',
+            'pattern' => ['dosen/validasi-poin*'],
+            'icon' => 'validasi',
+        ],
+        [
             'key' => 'direktori',
             'label' => 'Direktori Portofolio Mahasiswa',
-            'route' => 'dosen.direktori',
-            'url' => 'dosen/direktori',
-            'pattern' => ['dosen/direktori*'],
+            'route' => 'publik.beranda',
+            'url' => 'direktori-talenta',
+            'pattern' => ['direktori-talenta*'],
             'icon' => 'direktori',
         ],
     ];
@@ -141,7 +159,7 @@
                     </span>
                 </div>
 
-                <form method="POST" action="{{ route('logout') }}" class="mt-4">
+                <form method="POST" action="{{ route('logout') }}" class="mt-4" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari akun SIPKPM?')">
                     @csrf
                     <button type="submit"
                             class="flex h-[38px] w-full items-center justify-center gap-3 rounded-xl bg-navy/40 text-xs font-medium text-white transition-colors hover:bg-navy/60">
@@ -150,6 +168,7 @@
                         </svg>
                         Keluar
                     </button>
+                    
                 </form>
             </div>
         </div>

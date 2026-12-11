@@ -84,4 +84,24 @@ class Validasi extends Model
             ['kategori' => 'Organisasi & Kepanitiaan (Anggota Aktif)', 'poin' => 10],
         ];
     }
+
+    /**
+     * Status pipeline dari sudut pandang mahasiswa.
+     */
+    public function statusPipeline(): string
+    {
+        if ($this->status_dosen === 'revisi') {
+            return 'revisi';
+        }
+
+        if ($this->status_dosen === 'disetujui' && (int) $this->poin > 0) {
+            return 'terverifikasi';
+        }
+
+        if ($this->status_dosen === 'disetujui' || $this->status_dosen === 'tidak_perlu') {
+            return 'menunggu_admin';
+        }
+
+        return 'menunggu_dosen';
+    }
 }

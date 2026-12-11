@@ -9,32 +9,69 @@
             box-shadow: 0 8px 10px -6px rgba(0, 0, 0, 0.10), 0 20px 25px -5px rgba(0, 0, 0, 0.10);
         }
         .glass-card {
-            background: rgba(0, 52, 77, 0.45);
+            background: rgba(0, 52, 77, 0.55);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(142, 205, 221, 0.35);
         }
         .accent-card {
-            background: rgba(0, 52, 77, 0.35);
+            background: #00344D;
             border: 1px solid rgba(142, 205, 221, 0.20);
+        }
+        @keyframes loginFloatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-10px) translateX(6px); }
+        }
+        @keyframes loginDashFlow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -120; }
+        }
+        @keyframes loginPulseNode {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+        .login-vector-float {
+            animation: loginFloatSlow 9s ease-in-out infinite;
+        }
+        .login-vector-dash {
+            stroke-dasharray: 12 10;
+            animation: loginDashFlow 14s linear infinite;
+        }
+        .login-node-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: loginPulseNode 4s ease-in-out infinite;
+        }
+        .login-node-pulse-delay {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: loginPulseNode 4s ease-in-out 1.8s infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .login-vector-float,
+            .login-vector-dash,
+            .login-node-pulse,
+            .login-node-pulse-delay {
+                animation: none;
+            }
         }
     </style>
 </head>
 <body class="min-h-screen bg-cream font-sans text-ink antialiased">
     <div class="min-h-screen lg:grid lg:grid-cols-[55%_45%]">
         {{-- Panel kiri: branding & showcase --}}
-        <aside class="relative hidden overflow-hidden bg-brand px-10 py-10 text-white lg:flex lg:flex-col">
-            <div class="pointer-events-none absolute inset-0 opacity-[0.15]" aria-hidden="true">
-                <svg class="h-full w-full" viewBox="0 0 704 1025" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M-40 136 L280 250 L520 120 L760 240" stroke="#8ECDDD" stroke-width="2"/>
-                    <path d="M-40 352 L220 470 L500 330 L760 460" stroke="#8ECDDD" stroke-width="2"/>
-                    <path d="M-40 670 L260 800 L540 660 L760 780" stroke="#8ECDDD" stroke-width="2"/>
-                    <path d="M80 -20 L80 1040 M300 -20 L300 1040 M520 -20 L520 1040" stroke="#8ECDDD" stroke-width="2"/>
-                    <circle cx="80" cy="250" r="7" fill="#8ECDDD"/>
-                    <circle cx="300" cy="470" r="8" fill="#8ECDDD"/>
-                    <circle cx="520" cy="330" r="6" fill="#8ECDDD"/>
-                    <circle cx="220" cy="800" r="8" fill="#8ECDDD"/>
-                    <circle cx="540" cy="660" r="7" fill="#8ECDDD"/>
+        <aside class="relative hidden overflow-hidden bg-brand px-10 py-7 text-white lg:flex lg:h-screen lg:flex-col lg:justify-between">
+            <div class="pointer-events-none absolute inset-0 opacity-[0.22]" aria-hidden="true">
+                <svg class="login-vector-float h-full w-full" viewBox="0 0 704 1025" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="login-vector-dash" d="M-40 136 L280 250 L520 120 L760 240" stroke="#8ECDDD" stroke-width="2"/>
+                    <path class="login-vector-dash" d="M-40 352 L220 470 L500 330 L760 460" stroke="#8ECDDD" stroke-width="2"/>
+                    <path class="login-vector-dash" d="M-40 670 L260 800 L540 660 L760 780" stroke="#8ECDDD" stroke-width="2"/>
+                    <path d="M80 -20 L80 1040 M300 -20 L300 1040 M520 -20 L520 1040" stroke="#8ECDDD" stroke-width="1.5" stroke-opacity="0.5"/>
+                    <circle class="login-node-pulse" cx="80" cy="250" r="7" fill="#8ECDDD"/>
+                    <circle class="login-node-pulse-delay" cx="300" cy="470" r="8" fill="#FFCC70"/>
+                    <circle class="login-node-pulse" cx="520" cy="330" r="6" fill="#8ECDDD"/>
+                    <circle class="login-node-pulse-delay" cx="220" cy="800" r="8" fill="#FFCC70"/>
+                    <circle class="login-node-pulse" cx="540" cy="660" r="7" fill="#8ECDDD"/>
                 </svg>
             </div>
 
@@ -53,9 +90,9 @@
                 </div>
             </header>
 
-            <div class="relative z-10 my-auto w-full max-w-[576px] space-y-8 py-10">
-                <div class="space-y-4">
-                    <h1 class="font-display text-[40px] font-bold leading-[42px] tracking-tight text-white">
+            <div class="relative z-10 my-auto w-full max-w-[576px] space-y-5 py-4">
+                <div class="space-y-3">
+                    <h1 class="font-display text-[34px] font-bold leading-[38px] tracking-tight text-white xl:text-[38px] xl:leading-[42px]">
                         Etalase Portofolio &amp; Rekam<br>Jejak Akademik Terverifikasi.
                     </h1>
                     <p class="max-w-[576px] font-display text-base leading-6 text-ice">
@@ -63,45 +100,13 @@
                     </p>
                 </div>
 
-                <div class="glass-card rounded-2xl p-6">
-                    <div class="flex flex-wrap items-start justify-between gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-sky/40 bg-navy/40 text-base font-semibold text-white">RP</div>
-                            <div>
-                                <p class="font-jakarta text-base font-semibold leading-6 text-white">Raka Pratama</p>
-                                <p class="text-xs leading-[18px] text-ice">NIM 2204819 • Angkatan 2022</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1 text-xs font-semibold text-[#271900]">
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm3.7 6.7a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
-                            </svg>
-                            Verified by Lecturer
-                        </span>
-                    </div>
-
-                    <div class="mt-6 grid grid-cols-2 gap-3">
-                        <div class="accent-card rounded-xl p-3">
-                            <p class="text-xs font-semibold leading-4 text-white">Finalis Gemastik XVI</p>
-                            <p class="mt-1 text-xs leading-[18px] text-ice">Pengembangan Perangkat Lunak</p>
-                        </div>
-                        <div class="accent-card rounded-xl p-3">
-                            <p class="text-xs font-semibold leading-4 text-white">Ketua Divisi Ristek</p>
-                            <p class="mt-1 text-xs leading-[18px] text-ice">BEM Kemakom • 2024</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="rounded-full border border-sky/40 bg-brand/80 px-3 py-1 text-[11px] font-medium leading-[14px] text-white">TypeScript</span>
-                        <span class="rounded-full border border-sky/40 bg-brand/80 px-3 py-1 text-[11px] font-medium leading-[14px] text-white">React &amp; Next.js</span>
-                        <span class="rounded-full border border-sky/40 bg-brand/80 px-3 py-1 text-[11px] font-medium leading-[14px] text-white">Machine Learning</span>
-                        <span class="rounded-full border border-sky/40 bg-brand/80 px-3 py-1 text-[11px] font-medium leading-[14px] text-white">UI/UX Design</span>
-                    </div>
+                <div class="glass-card rounded-2xl p-3">
+                    @include('components.login-hero-showcase')
                 </div>
             </div>
 
             <footer class="relative z-10 text-xs leading-[18px] text-ice">
-                Program Studi Pendidikan Ilmu Komputer — Universitas Pendidikan Indonesia
+                Program Studi Pendidikan Ilmu Komputer Universitas Pendidikan Indonesia
             </footer>
         </aside>
 
@@ -193,7 +198,7 @@
                     <span class="h-px flex-1 bg-line"></span>
                 </div>
 
-                <a href="#" class="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl border border-sky bg-ice/60 px-4 text-sm font-semibold leading-5 text-navy transition hover:bg-ice focus:outline-none focus:ring-2 focus:ring-sky">
+                <a href="{{ route('publik.beranda') }}" class="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl border border-sky bg-ice/60 px-4 text-sm font-semibold leading-5 text-navy transition hover:bg-ice focus:outline-none focus:ring-2 focus:ring-sky">
                     <svg class="h-4 w-4 text-brand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10 3.5 3 7l7 3.5L17 7l-7-3.5Z"/>
                         <path d="M3 11l7 3.5L17 11"/>

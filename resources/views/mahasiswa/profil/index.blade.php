@@ -61,12 +61,12 @@
 
         <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             {{-- Left Column: Editable Profile & Skills Form --}}
+            
+            {{-- Section 1: Identitas & Informasi Profesional --}}
             <form id="form-profil-mahasiswa" method="POST" action="{{ route('mahasiswa.profil.update') }}" class="space-y-6">
                 @csrf
                 @method('PUT')
                 <input type="hidden" id="keahlian-csv-input" name="keahlian_csv" value="{{ implode(', ', $skills) }}">
-
-                {{-- Section 1: Identitas & Informasi Profesional --}}
                 <section class="rounded-card border border-line bg-white p-6 shadow-card">
                     <h2 class="font-display text-base font-bold text-ink">Identitas &amp; Informasi Profesional</h2>
 
@@ -151,7 +151,7 @@
             </form>
 
             {{-- Right Column: Sticky Live Preview & Public Sharing Card --}}
-            <aside class="space-y-6 lg:sticky lg:top-6">
+            <aside class="space-y-6 lg:sticky lg:top-6 mt-6">
                 {{-- Pratinjau Kartu Direktori Publik --}}
                 <section class="overflow-hidden rounded-card border border-line bg-white shadow-card">
                     <div class="relative h-24 bg-gradient-to-r from-brand to-sky p-4">
@@ -160,7 +160,7 @@
                         </span>
                     </div>
 
-                    <div class="-mt-10 px-5 pb-5 text-center">
+                    <div class="relative z-10 -mt-10 px-5 pb-5 text-center">
                         <div class="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-gold bg-white font-display text-xl font-bold text-brand shadow-card">
                             {{ $initial ?: 'MH' }}
                         </div>
