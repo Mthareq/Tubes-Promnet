@@ -14,7 +14,7 @@
     {{-- Header --}}
     <header class="flex flex-wrap items-center gap-4 bg-white px-6 py-5 lg:px-10">
         <div class="mr-auto">
-            <p class="text-[11px] font-medium text-muted">SIPKPM / Master Data / Mahasiswa</p>
+            <p class="text-[11px] font-medium text-muted">SIPKPM / Data Mahasiswa</p>
             <h1 class="font-display text-2xl font-bold tracking-tight text-brand">Data Master Mahasiswa</h1>
         </div>
 

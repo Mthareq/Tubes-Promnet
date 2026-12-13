@@ -174,7 +174,7 @@
                             </span>
                         @elseif ($p === 'terverifikasi')
                             <span class="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-[#271900]">
-                                Terverifikasi • +{{ $item['poin'] }} Poin
+                                Terverifikasi +{{ $item['poin'] }} Poin
                             </span>
                         @elseif ($p === 'menunggu_admin')
                             <span class="inline-flex rounded-full bg-ice px-3 py-1 text-[11px] font-semibold text-brand">

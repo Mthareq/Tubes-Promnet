@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+<script>document.documentElement.classList.add('js');</script>
 <head>
     @include('components.header')
     <title>Direktori Talenta Mahasiswa — SIPKPM</title>
@@ -41,6 +42,27 @@
                 animation: none;
             }
         }
+        .rotator-word {
+            opacity: 0;
+            transform: translateY(-10px);           
+            transition: opacity .3s ease-out, transform .3s ease-out;
+        }
+        .rotator-word.is-active {
+            opacity: 1;
+            transform: translateY(0);              
+        }
+        .rotator-word.is-leave {
+            opacity: 0;
+            transform: translateY(10px);            /* keluar ke bawah */
+        }
+
+        /* Kartu disembunyikan hanya kalau JS aktif — aman jika JS mati */
+        html.js .reveal-card:not(.is-visible) { opacity: 0; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal-card:not(.is-visible) { opacity: 1; }
+            .animate-swipe-up { animation: none !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-cream font-sans text-ink antialiased">
@@ -68,28 +90,44 @@
                 <circle class="hero-node-pulse" cx="860" cy="360" r="7" fill="#FFCC70"/>
             </svg>
         </div>
-
-        <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-12 lg:px-8 lg:py-14">
-            <div class="max-w-3xl">
+        <div class="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:px-8 lg:py-2">
+            <div class="max-w-5xl">
                 <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-ice">
                     <span class="h-2 w-2 rounded-full bg-gold"></span>
-                    Direktori Talenta Terverifikasi • Pendidikan Ilmu Komputer
+                    Direktori Talenta Pendidikan Ilmu Komputer
                 </span>
 
+                @php
+                    $rotatingWords = ['Rekam Jejak & Portofolio', 'Prestasi & Publikasi'];
+                @endphp
+
                 <h1 class="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                    Temukan Rekam Jejak &amp; Portofolio Mahasiswa Terbaik
+                    Temukan
+                    <span class="inline-grid align-baseline">
+                        @foreach ($rotatingWords as $i => $word)
+                            <span class="rotator-word col-start-1 row-start-1 {{ $i === 0 ? 'is-active' : '' }}">
+                                {{ $word }}
+                            </span>
+                        @endforeach
+                    </span>
+                    Mahasiswa Terbaik
                 </h1>
 
-                <p class="mt-3 text-sm leading-relaxed text-ice/90 sm:text-base">
+                <p class="mt-3 text-sm leading-relaxed text-ice/90 sm:text-base font-display">
                     Jelajahi proyek penelitian, pengabdian, keaktifan organisasi, serta prestasi lomba mahasiswa yang telah divalidasi oleh dosen dan disahkan oleh program studi.
                 </p>
             </div>
+            <div class="hidden lg:block">
+                @include('components.login-hero-showcase')
+            </div>
         </div>
+        
+
     </section>
 
     <main id="direktori" class="relative z-20 mx-auto -mt-10 max-w-7xl space-y-6 px-5 pb-8 lg:px-8">
         @if ($dbError)
-            <div class="rounded-xl border border-gold bg-white px-4 py-3 text-xs text-ink shadow-card">
+            <div class="rounded-xl border border-gold bg-white px-4 py-3 text-xs text-ink shadow-card font-display">
                 Database belum dapat diakses. Menampilkan direktori talenta kosong.
             </div>
         @endif
@@ -104,8 +142,10 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_talenta']) }} Mahasiswa Terdaftar</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Direktori talenta aktif Pendidikan Ilmu Komputer</p>
+                    <p class="font-display text-base font-bold leading-snug text-ink">
+                        <span class="count-up tabular-nums" data-count="{{ $stats['total_talenta'] }}">{{ number_format($stats['total_talenta']) }}</span> Mahasiswa Terdaftar
+                    </p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Direktori talenta aktif Pendidikan Ilmu Komputer</p>
                 </div>
             </div>
 
@@ -117,8 +157,10 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_terverifikasi']) }} Aktivitas Terverifikasi</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Divalidasi langsung oleh dosen pembimbing &amp; prodi</p>
+                    <p class="font-display text-base font-bold leading-snug text-ink">
+                        <span class="count-up tabular-nums" data-count="{{ $stats['total_terverifikasi'] }}">{{ number_format($stats['total_terverifikasi']) }}</span> Aktivitas Terverifikasi
+                    </p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Divalidasi langsung oleh dosen pembimbing &amp; prodi</p>
                 </div>
             </div>
 
@@ -132,8 +174,10 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_prestasi']) }} Prestasi &amp; Lomba Sah</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Rekam jejak kompetisi mahasiswa teruji</p>
+                    <p class="font-display text-base font-bold leading-snug text-ink">
+                        <span class="count-up tabular-nums" data-count="{{ $stats['total_prestasi'] }}">{{ number_format($stats['total_prestasi'])  }}</span> Poin Keaktifan
+                    </p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Rekam jejak kompetisi mahasiswa teruji</p>
                 </div>
             </div>
 
@@ -144,8 +188,10 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($stats['total_poin']) }} Poin Keaktifan</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Akumulasi poin aktivitas tervalidasi program studi</p>
+                    <p class="font-display text-base font-bold leading-snug text-ink">
+                        <span class="count-up tabular-nums" data-count="{{ $stats['total_poin'] }}">{{ number_format($stats['total_poin']) }}</span> Poin Keaktifan
+                    </p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Akumulasi poin aktivitas tervalidasi program studi</p>
                 </div>
             </div>
         </section>
@@ -161,13 +207,13 @@
                         <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
                     </svg>
                     <input type="search" name="q" value="{{ $filters['q'] }}"
-                           placeholder="Cari nama mahasiswa, keahlian (misal: React, UI/UX, Python), atau prestasi..."
-                           class="h-11 w-full rounded-xl border border-sky/80 bg-white pl-10 pr-4 text-xs text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-sky/40">
+                        placeholder="Cari nama mahasiswa, keahlian (misal: React, UI/UX, Python), atau prestasi..."
+                        class=" font-display h-11 w-full rounded-xl border border-sky/80 bg-white pl-10 pr-4 text-xs text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-sky/40">
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5 sm:flex-nowrap">
                     <select name="angkatan" onchange="this.form.submit()"
-                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand">
+                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand font-display">
                         <option value="">Semua Angkatan</option>
                         @foreach ($angkatanList as $thn)
                             <option value="{{ $thn }}" @selected((string) $filters['angkatan'] === (string) $thn)>Angkatan {{ $thn }}</option>
@@ -175,7 +221,7 @@
                     </select>
 
                     <select name="kategori" onchange="this.form.submit()"
-                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand">
+                            class="h-11 rounded-xl border border-sky/80 bg-white px-3.5 text-xs font-medium text-ink outline-none focus:border-brand font-display">
                         <option value="">Kategori Capaian</option>
                         <option value="proyek" @selected($filters['kategori'] === 'proyek')>Memiliki Proyek Terverifikasi</option>
                         <option value="organisasi" @selected($filters['kategori'] === 'organisasi')>Aktif Organisasi</option>
@@ -183,7 +229,7 @@
                     </select>
 
                     <button type="submit"
-                            class="h-11 shrink-0 rounded-xl bg-brand px-7 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-dark">
+                            class="h-11 font-display shrink-0 rounded-xl bg-brand px-7 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-dark">
                         Cari Talenta
                     </button>
                 </div>
@@ -192,9 +238,9 @@
 
         {{-- Keahlian Populer Pills --}}
         <section class="flex flex-wrap items-center gap-2">
-            <span class="mr-1 text-xs font-medium text-muted">Keahlian Populer:</span>
+            <span class="mr-1 text-xs font-medium text-muted font-display">Keahlian Populer:</span>
             <a href="{{ route('publik.beranda', array_merge($filters, ['keahlian' => ''])) }}"
-                class="rounded-full px-4 py-1.5 text-xs font-semibold no-underline transition {{ $filters['keahlian'] === '' ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
+                class="rounded-full font-display px-4 py-1.5 text-xs font-semibold no-underline transition {{ $filters['keahlian'] === '' ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
                 Semua ({{ number_format($stats['total_talenta']) }})
             </a>
 
@@ -232,7 +278,7 @@
                 <input type="hidden" name="keahlian" value="{{ $filters['keahlian'] }}">
 
                 <select name="sort" onchange="this.form.submit()"
-                        class="h-10 rounded-xl border border-line bg-white px-3.5 text-xs font-medium text-ink shadow-sm outline-none focus:border-brand">
+                        class="h-10 rounded-xl border border-line bg-white px-3.5 text-xs font-medium text-ink shadow-sm outline-none focus:border-brand font-display">
                     <option value="poin_desc" @selected($filters['sort'] === 'poin_desc')>Urutkan: Poin Tertinggi</option>
                     <option value="terverifikasi_desc" @selected($filters['sort'] === 'terverifikasi_desc')>Urutkan: Terverifikasi Terbanyak</option>
                     <option value="nama_asc" @selected($filters['sort'] === 'nama_asc')>Urutkan: Nama (A-Z)</option>
@@ -254,15 +300,15 @@
                     $sisaSkills = max(0, count($t['skills']) - 4);
                 @endphp
 
-                <article class="flex flex-col justify-between overflow-hidden rounded-card border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-sky">
+                <article class="reveal-card flex flex-col justify-between overflow-hidden rounded-card border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-sky">
                     <div>
                         <div class="flex h-20 items-start justify-between bg-gradient-to-r from-brand to-sky p-4">
                             <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
                                 Angkatan {{ $t['angkatan'] }}
                             </span>
                             @if ($t['terverifikasi_total'] > 0)
-                                <span class="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold text-[#271900]">
-                                    &#10003; Verified
+                                <span class="inline-flex items-center gap-1 rounded-full bg-gold/80 px-2.5 py-1 text-[10px] font-bold text-[#00000]">
+                                    &#10003;
                                 </span>
                             @endif
                         </div>
@@ -273,9 +319,10 @@
                             </div>
 
                             <h2 class="mt-3 font-display text-lg font-bold text-ink">{{ $t['nama'] }}</h2>
-                            <p class="text-[11px] font-medium text-muted">NIM {{ $t['nim'] }} • Pendidikan Ilmu Komputer</p>
+                            <p class="text-[11px] font-medium text-muted font-display">NIM: {{ $t['nim'] }}</p>
+                            <p class="text-[11px] font-medium text-muted font-display">Prodi: Pendidikan Ilmu Komputer</p>
 
-                            <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-ink">
+                            <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-ink font-display">
                                 {{ $t['headline'] }}
                             </p>
 
@@ -293,8 +340,8 @@
                     </div>
 
                     <div class="mt-5 border-t border-line px-6 py-4">
-                        <div class="flex items-center justify-between text-[11px] text-muted">
-                            <span>{{ $t['proyek_count'] }} Proyek • {{ $t['organisasi_count'] }} Org • {{ $t['lomba_count'] }} Lomba</span>
+                        <div class="flex items-center justify-between text-[11px] text-muted font-display">
+                            <span>{{ $t['proyek_count'] }} Proyek | {{ $t['organisasi_count'] }} Org | {{ $t['lomba_count'] }} Lomba</span>
                             <span class="rounded-full bg-gold px-2.5 py-0.5 font-bold text-[#271900]">
                                 {{ $t['total_poin'] }} Poin
                             </span>
@@ -329,13 +376,101 @@
     <footer id="tentang" class="mt-12 border-t border-line bg-white">
         <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center lg:px-8">
             <div>
-                <p class="font-jakarta text-sm font-bold text-brand">SIPKPM — Pendidikan Ilmu Komputer</p>
-                <p class="mt-1 max-w-xl">
+                <p class="font-display text-sm font-bold text-brand">SIPKPM Pendidikan Ilmu Komputer</p>
+                <p class="mt-1 max-w-xl font-display">
                     Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa. Seluruh portofolio yang tampil telah melalui verifikasi dosen pembimbing dan pengesahan program studi.
                 </p>
             </div>
-            <p class="shrink-0">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
+            <p class="shrink-0 font-display">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
         </div>
     </footer>
+
+    <script>
+    (function () {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fmt = new Intl.NumberFormat('id-ID');
+
+        document.querySelectorAll('.count-up').forEach(function (el) {
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const duration = Math.min(5000, Math.round(650 + 800 * Math.log10(target + 1)));
+            if (reduce || target === 0) {
+                el.textContent = fmt.format(target);
+                return;
+            }
+
+            const start = performance.now();
+            el.textContent = fmt.format(0);
+
+            function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+                el.textContent = fmt.format(Math.round(target * eased));
+                if (t < 1) requestAnimationFrame(tick);
+                else el.textContent = fmt.format(target);
+            }
+            requestAnimationFrame(tick);
+        });
+    })();
+
+    (function () {
+        const words = document.querySelectorAll('.rotator-word');
+        if (words.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let active = 0;
+        setInterval(function () {
+            const current = words[active];
+            current.classList.remove('is-active');
+            current.classList.add('is-leave');      // turun ke bawah
+
+            active = (active + 1) % words.length;
+            const next = words[active];
+
+            next.classList.remove('is-leave');
+            next.classList.add('rotator-word'); 
+            void next.offsetWidth;              
+
+            next.classList.add('is-active');    
+        }, 2400);
+    })();
+
+    (function () {
+        const cards = document.querySelectorAll('.reveal-card');
+        if (!cards.length) return;
+
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Fallback: tampilkan semua kalau motion dimatikan / browser tanpa IO
+        if (reduce || !('IntersectionObserver' in window)) {
+            cards.forEach(function (c) { c.classList.add('is-visible'); });
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const i = Array.prototype.indexOf.call(cards, entry.target);
+                entry.target.style.animationDelay = Math.min(i, 6) * 80 + 'ms';
+
+                const card = entry.target;
+                card.classList.add('is-visible');
+                card.classList.add('animate-swipe-up');
+
+                
+                function cleanup(e) {
+                    if (e.target !== card || e.animationName !== 'swipe-up') return;
+                    card.classList.remove('animate-swipe-up');
+                    card.style.animationDelay = '';
+                    card.removeEventListener('animationend', cleanup);
+                }
+                card.addEventListener('animationend', cleanup);
+
+                observer.unobserve(card); // animasi hanya sekali
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        cards.forEach(function (c) { io.observe(c); });
+    })();
+</script>
 </body>
 </html>

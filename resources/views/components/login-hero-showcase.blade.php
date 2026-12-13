@@ -127,10 +127,10 @@
         }
 </style>
 
-                    <div id="stage" class="hero-stage relative h-[270px] w-full flex items-center justify-center overflow-hidden rounded-xl select-none">
+                    <div id="stage" class=" relative h-[270px] w-full flex items-center justify-center overflow-hidden rounded-xl select-none">
 
                         <!-- Background Decorative Layer (Parallax: subtle) -->
-                        <div class="parallax-layer absolute inset-0 pointer-events-none" data-parallax="12">
+                        <!-- <div class="parallax-layer absolute inset-0 pointer-events-none" data-parallax="12">
                             <svg class="absolute -top-12 -right-12 w-72 h-72 opacity-20" viewBox="0 0 200 200" fill="none">
                                 <defs>
                                     <pattern id="diagStripes" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
@@ -143,7 +143,7 @@
                                 <circle cx="100" cy="100" r="85" fill="url(#diagStripes)" />
                             </svg>
                             <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full border-[3px] border-[#4ca6c8]/20"></div>
-                        </div>
+                        </div> -->
 
                         <!-- Responsive Scaled Scene Wrapper (1280x680 virtual canvas) -->
                         <div id="scene-wrapper" class="relative w-[1280px] h-[680px] shrink-0 origin-center">

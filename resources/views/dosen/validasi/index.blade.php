@@ -168,7 +168,6 @@
                                 <th class="px-4 py-3.5">Aktivitas &amp; Kategori</th>
                                 <th class="px-4 py-3.5">Validasi Dosen</th>
                                 <th class="px-4 py-3.5">Bukti</th>
-                                <th class="px-4 py-3.5 text-right">Poin</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-line">
@@ -211,18 +210,14 @@
                                     <td class="px-4 py-4 align-top">
                                         @if (! empty($row['file_bukti']))
                                             <a href="{{ asset('storage/'.$row['file_bukti']) }}" target="_blank" onclick="event.stopPropagation()"
-                                               class="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-brand no-underline hover:border-brand">
+                                                class="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-brand no-underline hover:border-brand">
                                                 Pratinjau
                                             </a>
                                         @else
                                             <span class="text-[11px] text-muted">-</span>
                                         @endif
                                     </td>
-                                    <td class="px-4 py-4 text-right align-top">
-                                        <span class="inline-flex rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-[#271900]">
-                                            +{{ $row['poin'] }} Poin
-                                        </span>
-                                    </td>
+                                    
                                 </tr>
                             @empty
                                 <tr>

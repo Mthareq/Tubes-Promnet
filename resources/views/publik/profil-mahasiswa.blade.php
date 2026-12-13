@@ -52,7 +52,7 @@
                 <div class="flex h-32 items-start justify-end bg-gradient-to-r from-brand via-brand-dark to-sky p-5">
                     @if ($total_terverifikasi > 0)
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-1 text-xs font-bold text-[#271900] shadow-card">
-                            &#10003; Portofolio Terverifikasi Prodi
+                            &#10003;
                         </span>
                     @endif
                 </div>
@@ -65,7 +65,13 @@
 
                         <h1 class="mt-4 font-display text-2xl font-bold text-ink sm:text-3xl">{{ $mahasiswa->nama }}</h1>
                         <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-semibold text-brand">
-                            NIM {{ $mahasiswa->nim }} • Angkatan {{ $mahasiswa->angkatan }} • Pendidikan Ilmu Komputer
+                            NIM {{ $mahasiswa->nim }}
+                        </p>
+                        <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-semibold text-brand">
+                            Angkatan {{ $mahasiswa->angkatan }}
+                        </p>
+                        <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-semibold text-brand">
+                            Pendidikan Ilmu Komputer
                         </p>
 
                         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink">
@@ -116,21 +122,48 @@
                 </div>
             </section>
 
+            {{-- 3. Lomba & Prestasi --}}
+            <section class="rounded-card border border-line bg-white p-6 shadow-card">
+                <h2 class="font-display text-lg font-bold text-ink">Lomba &amp; Prestasi Terverifikasi</h2>
+
+                <div class="mt-4 grid gap-4 md:grid-cols-2">
+                    @forelse ($lomba as $l)
+                        <article class="rounded-xl border border-line bg-cream/30 p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="rounded-full bg-ice px-2.5 py-0.5 text-[11px] font-semibold text-brand">{{ $l->tingkatLabel() }}</span>
+                                <span class="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-[#271900]">
+                                    &#10003; Verified (+{{ $l->validasi?->poin ?? 0 }} Poin)
+                                </span>
+                            </div>
+                            <h3 class="mt-2 font-display text-base font-bold text-ink">{{ $l->nama_kompetisi }}</h3>
+                            <p class="mt-0.5 text-xs text-muted">
+                                {{ $l->peringkat_juara ?: 'Peserta' }} • {{ $l->penyelenggara }} ({{ $l->tahun }})
+                            </p>
+                            @if ($l->dosen)
+                                <p class="mt-2 text-[11px] font-medium text-brand">Dosen Pembimbing: {{ $l->dosen->nama_lengkap }}</p>
+                            @endif
+                        </article>
+                    @empty
+                        <p class="py-6 text-center text-xs text-muted md:col-span-2">Belum ada catatan prestasi terverifikasi.</p>
+                    @endforelse
+                </div>
+            </section>
+
             {{-- 1. Pengalaman Proyek --}}
             <section class="rounded-card border border-line bg-white p-6 shadow-card">
                 <h2 class="font-display text-lg font-bold text-ink">Pengalaman Proyek Terverifikasi</h2>
 
-                <div class="mt-4 space-y-4">
+                <div class="mt-4 grid gap-4 md:grid-cols-2">
                     @forelse ($proyek as $p)
                         <article class="rounded-xl border border-line bg-cream/30 p-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="rounded-full bg-ice px-2.5 py-0.5 text-[11px] font-semibold text-brand">{{ $p->jenisLabel() }}</span>
                                 <span class="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-[#271900]">
-                                    &#10003; Verified • +{{ $p->validasi?->poin ?? 0 }} Poin
+                                    &#10003; Verified (+{{ $p->validasi?->poin ?? 0 }} Poin)
                                 </span>
                             </div>
                             <h3 class="mt-2 font-display text-base font-bold text-ink">{{ $p->judul_proyek }}</h3>
-                            <p class="mt-0.5 text-xs text-muted">{{ $p->peran }} • {{ $p->durasi }}</p>
+                            <p class="mt-0.5 text-xs text-muted">{{ $p->peran }} {{ $p->durasi }}</p>
                             @if (! empty($p->deskripsi))
                                 <p class="mt-2 text-xs leading-relaxed text-ink">{{ $p->deskripsi }}</p>
                             @endif
@@ -154,7 +187,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="rounded-full bg-ice px-2.5 py-0.5 text-[11px] font-semibold text-brand">{{ $o->lingkupLabel() }}</span>
                                 <span class="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-[#271900]">
-                                    &#10003; Disahkan Prodi • +{{ $o->validasi?->poin ?? 0 }} Poin
+                                    &#10003; Disahkan Prodi (+{{ $o->validasi?->poin ?? 0 }} Poin)
                                 </span>
                             </div>
                             <h3 class="mt-2 font-display text-base font-bold text-ink">{{ $o->jabatan }} — {{ $o->nama_organisasi }}</h3>
@@ -169,32 +202,7 @@
                 </div>
             </section>
 
-            {{-- 3. Lomba & Prestasi --}}
-            <section class="rounded-card border border-line bg-white p-6 shadow-card">
-                <h2 class="font-display text-lg font-bold text-ink">Lomba &amp; Prestasi Terverifikasi</h2>
-
-                <div class="mt-4 grid gap-4 md:grid-cols-2">
-                    @forelse ($lomba as $l)
-                        <article class="rounded-xl border border-line bg-cream/30 p-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="rounded-full bg-ice px-2.5 py-0.5 text-[11px] font-semibold text-brand">{{ $l->tingkatLabel() }}</span>
-                                <span class="rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-[#271900]">
-                                    &#10003; Verified • +{{ $l->validasi?->poin ?? 0 }} Poin
-                                </span>
-                            </div>
-                            <h3 class="mt-2 font-display text-base font-bold text-ink">{{ $l->nama_kompetisi }}</h3>
-                            <p class="mt-0.5 text-xs text-muted">
-                                {{ $l->peringkat_juara ?: 'Peserta' }} • {{ $l->penyelenggara }} ({{ $l->tahun }})
-                            </p>
-                            @if ($l->dosen)
-                                <p class="mt-2 text-[11px] font-medium text-brand">Dosen Pembimbing: {{ $l->dosen->nama_lengkap }}</p>
-                            @endif
-                        </article>
-                    @empty
-                        <p class="py-6 text-center text-xs text-muted md:col-span-2">Belum ada catatan prestasi terverifikasi.</p>
-                    @endforelse
-                </div>
-            </section>
+            
         @endif
     </main>
 

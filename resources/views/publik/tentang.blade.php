@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+<script>document.documentElement.classList.add('js');</script>
 <head>
     @include('components.header')
     <title>Tentang SIPKPM — Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa</title>
@@ -22,6 +23,14 @@
         .hero-node-pulse-delay { transform-box: fill-box; transform-origin: center; animation: heroPulseNode 4s ease-in-out 1.8s infinite; }
         @media (prefers-reduced-motion: reduce) {
             .hero-vector-float, .hero-vector-dash, .hero-node-pulse, .hero-node-pulse-delay { animation: none; }
+        }
+
+        /* Kartu disembunyikan hanya kalau JS aktif — aman jika JS mati */
+        html.js .reveal-card:not(.is-visible) { opacity: 0; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal-card:not(.is-visible) { opacity: 1; }
+            .animate-swipe-up { animation: none !important; }
         }
     </style>
 </head>
@@ -72,7 +81,7 @@
     <main class="relative z-20 mx-auto -mt-10 max-w-7xl space-y-10 px-5 pb-10 lg:px-8">
         {{-- Ringkasan Statistik (Floating Grid) --}}
         <section class="grid gap-4 sm:grid-cols-3">
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -85,7 +94,7 @@
                 </div>
             </div>
 
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/25 text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -98,7 +107,7 @@
                 </div>
             </div>
 
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/25 text-[#9a6700]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
@@ -129,7 +138,7 @@
 
             <div class="mt-8 grid gap-6 lg:grid-cols-2">
                 {{-- Tantangan Sebelumnya --}}
-                <article class="rounded-card border border-line bg-white p-6 shadow-card">
+                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none rounded-card border border-line bg-white p-6 shadow-card" data-reveal="left">
                     <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
                         <h3 class="font-display text-base font-bold text-ink">Tantangan Sebelumnya</h3>
                         <span class="rounded-full bg-gold/30 px-3 py-1 text-[11px] font-semibold text-[#271900]">Kondisi Awal</span>
@@ -169,7 +178,7 @@
                 </article>
 
                 {{-- Solusi Terpadu SIPKPM --}}
-                <article class="rounded-card border border-sky/60 bg-white p-6 shadow-card">
+                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none rounded-card border border-sky/60 bg-white p-6 shadow-card" data-reveal="right">
                     <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
                         <h3 class="font-display text-base font-bold text-brand">Solusi Terpadu SIPKPM</h3>
                         <span class="rounded-full bg-ice px-3 py-1 text-[11px] font-semibold text-brand">Ekosistem Digital</span>
@@ -221,7 +230,7 @@
                     ['nama' => 'Admin Prodi', 'tag' => 'Pengelola & Pengesah', 'iconBg' => 'bg-brand text-white', 'tagBg' => 'bg-gold/30 text-[#271900]', 'desc' => 'Mengelola master data sivitas, memvalidasi dokumen administratif organisasi/lomba mandiri, menetapkan poin keaktifan, dan menyusun laporan prodi.'],
                     ['nama' => 'Masyarakat Umum', 'tag' => 'Pencari Talenta', 'iconBg' => 'bg-ice text-brand', 'tagBg' => 'bg-ice/60 text-brand', 'desc' => 'Menjelajahi direktori mahasiswa, mencari talenta berdasarkan keahlian, dan melihat profil terverifikasi secara terbuka tanpa login.'],
                 ] as $role)
-                    <article class="rounded-card border border-line bg-white p-5 shadow-card">
+                    <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
                         <div class="flex items-center justify-between gap-2">
                             <span class="grid h-10 w-10 place-items-center rounded-xl {{ $role['iconBg'] }}">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
@@ -236,7 +245,7 @@
         </section>
 
         {{-- 3. Bagaimana Alur Validasi Kredibel Bekerja? --}}
-        <section class="rounded-card border border-line bg-white p-6 shadow-card lg:p-8">
+        <section class="reveal-card rounded-card border border-line bg-white p-6 shadow-card lg:p-8">
             <h2 class="text-center font-display text-xl font-bold text-ink">Bagaimana Alur Validasi Kredibel Bekerja?</h2>
 
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -261,7 +270,7 @@
         </section>
 
         {{-- 4. Banner CTA Program Studi Pendidikan Ilmu Komputer --}}
-        <section class="flex flex-col justify-between gap-6 rounded-card bg-brand p-6 text-white shadow-card lg:flex-row lg:items-center lg:p-8">
+        <section class="reveal-card flex flex-col justify-between gap-6 rounded-card bg-brand p-6 text-white shadow-card lg:flex-row lg:items-center lg:p-8">
             <div class="flex items-start gap-4">
                 <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold text-[#271900]">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -298,5 +307,84 @@
             <p class="shrink-0 text-ice/80">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
         </div>
     </footer>
+
+    <script>
+    (function () {
+        const cards = document.querySelectorAll('.reveal-card');
+        if (!cards.length) return;
+
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Fallback: tampilkan semua kalau motion dimatikan / browser tanpa IO
+        if (reduce || !('IntersectionObserver' in window)) {
+            cards.forEach(function (c) { c.classList.add('is-visible'); });
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const i = Array.prototype.indexOf.call(cards, entry.target);
+                entry.target.style.animationDelay = Math.min(i, 6) * 80 + 'ms';
+
+                const card = entry.target;
+                card.classList.add('is-visible');
+                card.classList.add('animate-swipe-up');
+
+                // Lepaskan animasi setelah selesai agar efek hover tetap bekerja
+                function cleanup(e) {
+                    if (e.target !== card || e.animationName !== 'swipe-up') return;
+                    card.classList.remove('animate-swipe-up');
+                    card.style.animationDelay = '';
+                    card.removeEventListener('animationend', cleanup);
+                }
+                card.addEventListener('animationend', cleanup);
+
+                observer.unobserve(card); // animasi hanya sekali
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        cards.forEach(function (c) { io.observe(c); });
+    })();
+
+    // Versi full-Tailwind: state awal & reduced-motion memakai utilitas, bukan CSS kustom
+    (function () {
+        const cards = document.querySelectorAll('.reveal-tw');
+        if (!cards.length) return;
+
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function reveal(card) {
+            card.classList.remove('js:opacity-0');
+            if (reduce || !('IntersectionObserver' in window)) return;
+
+            const anim = card.dataset.reveal === 'right' ? 'animate-slide-in-right' : 'animate-slide-in-left';
+            card.classList.add(anim);
+
+            function cleanup(e) {
+                if (e.target !== card || !/slide-in-(left|right)/.test(e.animationName)) return;
+                card.classList.remove(anim);
+                card.removeEventListener('animationend', cleanup);
+            }
+            card.addEventListener('animationend', cleanup);
+        }
+
+        if (reduce || !('IntersectionObserver' in window)) {
+            cards.forEach(reveal);
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                reveal(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        cards.forEach(function (c) { io.observe(c); });
+    })();
+    </script>
 </body>
 </html>

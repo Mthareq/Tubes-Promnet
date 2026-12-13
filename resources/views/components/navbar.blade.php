@@ -57,14 +57,12 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         {{-- Brand --}}
         <a href="{{ $berandaUrl }}" class="flex items-center gap-3 py-3 no-underline">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-white">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/>
-                </svg>
-            </span>
+            <img src="{{ asset('storage/image/logo-sipkpm.webp') }}"
+                alt="Logo SIPKPM"
+                class="h-10 w-10 shrink-0 rounded-xl bg-white object-cover">
             <span class="flex flex-col">
-                <span class="font-jakarta text-base font-bold leading-tight tracking-tight text-brand">SIPKPM</span>
-                <span class="text-[11px] font-medium text-muted">Pendidikan Ilmu Komputer</span>
+                <span class="font-jakarta text-base font-bold font-display leading-tight tracking-tight text-brand">SIPKPM</span>
+                <span class="text-[11px] font-medium text-muted font-display">Pendidikan Ilmu Komputer</span>
             </span>
         </a>
 
@@ -72,7 +70,7 @@
         <nav class="hidden items-center gap-7 self-stretch md:flex" aria-label="Navigasi publik SIPKPM">
             @foreach ($navItems as $item)
                 <a href="{{ $item['href'] }}"
-                   class="inline-flex items-center border-b-2 px-1 text-xs font-medium no-underline transition {{ $item['active'] ? 'border-brand text-brand font-semibold' : 'border-transparent text-muted hover:text-brand' }}">
+                    class="nav-link inline-flex items-center font-display border-b-2 border-transparent px-1 text-sm font-medium no-underline transition {{ $item['active'] ? 'is-active text-brand font-semibold' : 'text-muted hover:text-brand' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
@@ -91,7 +89,7 @@
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                     </svg>
-                    Masuk (Mahasiswa / Dosen / Admin)
+                    Login
                 </a>
             @endif
 

@@ -125,7 +125,7 @@
             </form>
 
             {{-- Right Column: Sticky Live Preview Card --}}
-            <aside class="space-y-6 lg:sticky lg:top-6">
+            <aside class="space-y-6 lg:sticky lg:top-6 mt-6">
                 <section class="overflow-hidden rounded-card border border-line bg-white shadow-card">
                     <div class="relative h-24 bg-gradient-to-r from-brand to-sky p-4">
                         <span class="inline-flex rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
@@ -133,7 +133,7 @@
                         </span>
                     </div>
 
-                    <div class="-mt-10 px-5 pb-5 text-center">
+                    <div class="relative z-10 -mt-10 px-5 pb-5 text-center">
                         <div class="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-gold bg-white font-display text-xl font-bold text-brand shadow-card">
                             {{ $initial ?: 'DS' }}
                         </div>

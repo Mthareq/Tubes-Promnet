@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+<script>document.documentElement.classList.add('js');</script>
 <head>
     @include('components.header')
     <title>Statistik &amp; Capaian Prodi — SIPKPM</title>
@@ -22,6 +23,16 @@
         .hero-node-pulse-delay { transform-box: fill-box; transform-origin: center; animation: heroPulseNode 4s ease-in-out 1.8s infinite; }
         @media (prefers-reduced-motion: reduce) {
             .hero-vector-float, .hero-vector-dash, .hero-node-pulse, .hero-node-pulse-delay { animation: none; }
+        }
+
+        /* Kartu disembunyikan hanya kalau JS aktif — aman jika JS mati */
+        html.js .reveal-card:not(.is-visible) { opacity: 0; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal-card:not(.is-visible) { opacity: 1; }
+            .animate-swipe-up,
+            .animate-slide-in-left,
+            .animate-slide-in-right { animation: none !important; }
         }
     </style>
 </head>
@@ -109,54 +120,62 @@
 
         {{-- 4 Kartu Ringkasan --}}
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <article class="rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Total Aktivitas Terverifikasi</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
                     </span>
                 </div>
-                <p class="mt-3 font-display text-2xl font-bold text-ink">{{ number_format($stats['total_capaian']) }} Karya &amp; Kegiatan</p>
+                <p class="mt-3 font-display text-2xl font-bold text-ink">
+                    <span class="count-up tabular-nums" data-count="{{ $stats['total_capaian'] }}">{{ number_format($stats['total_capaian']) }}</span> Karya &amp; Kegiatan
+                </p>
                 <p class="mt-1.5 text-[11px] font-medium text-[#1B7A57]">Rekam jejak resmi prodi</p>
             </article>
 
-            <article class="rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Tingkat Keaktifan Mahasiswa</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
                     </span>
                 </div>
-                <p class="mt-3 font-display text-2xl font-bold text-ink">{{ number_format($stats['partisipasi_persen'], 1) }}%</p>
+                <p class="mt-3 font-display text-2xl font-bold text-ink">
+                    <span class="count-up tabular-nums" data-count="{{ $stats['partisipasi_persen'] }}">{{ number_format($stats['partisipasi_persen'], 1) }}</span> %
+                </p>
                 <p class="mt-1.5 text-[11px] text-muted">{{ $stats['mahasiswa_berkontribusi'] }} dari {{ $stats['mahasiswa_aktif'] }} mahasiswa aktif berkarya</p>
             </article>
 
-            <article class="rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Prestasi Lomba Tervalidasi</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-gold/40 text-[#271900]">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M12 13v4M8 21h8"/></svg>
                     </span>
                 </div>
-                <p class="mt-3 font-display text-2xl font-bold text-ink">{{ number_format($stats['total_lomba']) }} Prestasi</p>
+                <p class="mt-3 font-display text-2xl font-bold text-ink">
+                    <span class="count-up tabular-nums" data-count="{{ $stats['total_lomba'] }}">{{ number_format($stats['total_lomba']) }}</span> Prestasi
+                </p>
                 <p class="mt-1.5 text-[11px] text-muted">{{ $stats['prestasi_nas_int'] }} tingkat Nasional &amp; Internasional</p>
             </article>
 
-            <article class="rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Proyek &amp; Pengabdian Dosen-Mahasiswa</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
                     </span>
                 </div>
-                <p class="mt-3 font-display text-2xl font-bold text-ink">{{ number_format($stats['total_proyek']) }} Proyek</p>
+                <p class="mt-3 font-display text-2xl font-bold text-ink">
+                    <span class="count-up tabular-nums" data-count="{{ $stats['total_proyek'] }}">{{ number_format($stats['total_proyek']) }}</span> Proyek
+                </p>
                 <p class="mt-1.5 text-[11px] text-muted">Divalidasi langsung oleh {{ $stats['total_dosen'] }} dosen prodi</p>
             </article>
         </section>
 
         {{-- Pertumbuhan Capaian per Tahun + Proporsi Tingkat Kompetisi --}}
         <section class="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-            <article class="rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card" data-reveal="left">
                 <h2 class="font-display text-base font-bold text-ink">Pertumbuhan Capaian Mahasiswa per Tahun &amp; Kategori</h2>
                 <p class="mt-1 text-xs text-muted">Perbandingan jumlah aktivitas terverifikasi berdasarkan 3 pilar utama SIPKPM.</p>
 
@@ -189,7 +208,7 @@
                 @endif
             </article>
 
-            <article class="flex flex-col justify-between rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card flex flex-col justify-between rounded-card border border-line bg-white p-6 shadow-card" data-reveal="right">
                 <div>
                     <h2 class="font-display text-base font-bold text-ink">Proporsi Tingkat Kompetisi &amp; Prestasi</h2>
                     <p class="mt-1 text-xs text-muted">Sebaran capaian lomba yang telah disahkan.</p>
@@ -230,7 +249,7 @@
 
         {{-- Pemetaan Keahlian Terpopuler + Sebaran Keaktifan Organisasi --}}
         <section class="grid gap-6 lg:grid-cols-2">
-            <article class="rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card">
                 <h2 class="font-display text-base font-bold text-ink">Pemetaan Keahlian (Skills) Terpopuler Mahasiswa</h2>
                 <p class="mt-1 text-xs text-muted">Kompetensi terverifikasi yang paling banyak dikuasai mahasiswa Pendidikan Ilmu Komputer.</p>
 
@@ -259,7 +278,7 @@
                 </div>
             </article>
 
-            <article class="rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card">
                 <h2 class="font-display text-base font-bold text-ink">Sebaran Keaktifan Organisasi &amp; Kepanitiaan</h2>
                 <p class="mt-1 text-xs text-muted">Partisipasi aktif mahasiswa dalam kepemimpinan, kemahasiswaan, dan komunitas.</p>
 
@@ -287,7 +306,7 @@
         </section>
 
         {{-- Prestasi & Karya Terbaru yang Baru Saja Terverifikasi --}}
-        <section class="rounded-card border border-line bg-white p-6 shadow-card">
+        <section class="reveal-card rounded-card border border-line bg-white p-6 shadow-card">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="font-display text-base font-bold text-ink">Prestasi &amp; Karya Terbaru yang Baru Saja Terverifikasi</h2>
                 <a href="{{ route('publik.beranda') }}" class="text-xs font-semibold text-brand no-underline hover:underline">
@@ -329,5 +348,77 @@
             <p class="shrink-0 text-ice/80">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fmt = new Intl.NumberFormat('id-ID');
+
+        document.querySelectorAll('.count-up').forEach(function (el) {
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const duration = Math.min(5000, Math.round(650 + 800 * Math.log10(target + 1)));
+            if (reduce || target === 0) {
+                el.textContent = fmt.format(target);
+                return;
+            }
+
+            const start = performance.now();
+            el.textContent = fmt.format(0);
+
+            function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+                el.textContent = fmt.format(Math.round(target * eased));
+                if (t < 1) requestAnimationFrame(tick);
+                else el.textContent = fmt.format(target);
+            }
+            requestAnimationFrame(tick);
+        });
+    })();
+
+    (function () {
+        const cards = document.querySelectorAll('.reveal-card');
+        if (!cards.length) return;
+
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Fallback: tampilkan semua kalau motion dimatikan / browser tanpa IO
+        if (reduce || !('IntersectionObserver' in window)) {
+            cards.forEach(function (c) { c.classList.add('is-visible'); });
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const i = Array.prototype.indexOf.call(cards, entry.target);
+                entry.target.style.animationDelay = Math.min(i, 6) * 80 + 'ms';
+
+                const card = entry.target;
+                const animClass = card.dataset.reveal === 'left' ? 'animate-slide-in-left'
+                    : card.dataset.reveal === 'right' ? 'animate-slide-in-right'
+                    : 'animate-swipe-up';
+
+                card.classList.add('is-visible');
+                card.classList.add(animClass);
+
+                
+                function cleanup(e) {
+                    if (e.target !== card) return;
+                    if (!/swipe-up|slide-in-(left|right)/.test(e.animationName)) return;
+                    card.classList.remove(animClass);
+                    card.style.animationDelay = '';
+                    card.removeEventListener('animationend', cleanup);
+                }
+                card.addEventListener('animationend', cleanup);
+
+                observer.unobserve(card); // animasi hanya sekali
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        cards.forEach(function (c) { io.observe(c); });
+    })();
+    </script>
 </body>
 </html>

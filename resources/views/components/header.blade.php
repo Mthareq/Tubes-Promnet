@@ -54,9 +54,57 @@
                     card: '0 10px 30px rgba(34, 102, 141, 0.08)',
                     soft: '0 8px 10px -6px rgba(0, 0, 0, 0.10), 0 20px 25px -5px rgba(0, 0, 0, 0.10)',
                 },
+                keyframes: {
+                    'swipe-up': {
+                        '0%':   { opacity: '0', transform: 'translateY(32px)' },
+                        '100%': { opacity: '1', transform: 'translateY(0)' },
+                    },
+                    'slide-in-left': {
+                        '0%':   { opacity: '0', transform: 'translateX(-48px)' },
+                        '100%': { opacity: '1', transform: 'translateX(0)' },
+                    },
+                    'slide-in-right': {
+                        '0%':   { opacity: '0', transform: 'translateX(48px)' },
+                        '100%': { opacity: '1', transform: 'translateX(0)' },
+                    },
+                },
+                animation: {
+                    'swipe-up': 'swipe-up 600ms cubic-bezier(.22, 1, .36, 1) both',
+                    'slide-in-left': 'slide-in-left 700ms cubic-bezier(.22, 1, .36, 1) both',
+                    'slide-in-right': 'slide-in-right 700ms cubic-bezier(.22, 1, .36, 1) both',
+                },
             },
         },
+        plugins: [
+            function ({ addVariant }) {
+                addVariant('js', 'html.js &');
+            },
+        ],
     };
 </script>
+<style>
+    .nav-link {
+    position: relative;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;              
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #22668D;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform .28s ease-out;
+    }
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+        transform: scaleX(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .nav-link::after { transition: none; }
+    }
+</style>
 
 @stack('styles')

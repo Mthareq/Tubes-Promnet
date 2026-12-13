@@ -166,7 +166,7 @@
                         </div>
 
                         <h3 class="mt-3 font-display text-base font-bold text-ink">{{ $nama }}</h3>
-                        <p class="text-[11px] font-medium text-brand">{{ $angkatan }} • Pendidikan Ilmu Komputer</p>
+                        <p class="text-[11px] font-medium text-brand">{{ $angkatan }} Pendidikan Ilmu Komputer</p>
 
                         <p id="preview-headline" class="mt-2.5 text-xs text-muted">
                             {{ $headline ?: 'Belum ada headline profesional.' }}

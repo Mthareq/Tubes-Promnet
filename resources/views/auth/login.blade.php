@@ -76,18 +76,13 @@
             </div>
 
             <header class="relative z-10 flex items-center gap-4">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-sky/30 bg-white/10 backdrop-blur">
-                    <svg class="h-6 w-6 text-sky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/>
-                        <path d="M3 12l9 4.5 9-4.5"/>
-                        <path d="M3 16.5 12 21l9-4.5"/>
-                        <circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/>
-                    </svg>
-                </div>
-                <div>
-                    <p class="font-jakarta text-xl font-semibold leading-7 tracking-tight">SIPKPM</p>
-                    <p class="text-[11px] font-medium leading-4 tracking-wide text-ice">Pendidikan Ilmu Komputer</p>
-                </div>
+                <img src="{{ asset('storage/image/logo-sipkpm.webp') }}"
+                    alt="Logo SIPKPM"
+                    class="h-10 w-10 shrink-0 rounded-xl bg-cream object-cover">
+                <span class="flex flex-col">
+                    <span class="font-display text-base font-bold font-gold leading-tight tracking-tight">SIPKPM</span>
+                    <span class="text-[11px] font-medium font-display">Pendidikan Ilmu Komputer</span>
+                </span>
             </header>
 
             <div class="relative z-10 my-auto w-full max-w-[576px] space-y-5 py-4">

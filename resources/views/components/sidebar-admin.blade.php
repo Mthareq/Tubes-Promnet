@@ -67,8 +67,7 @@
         ],
         [
             'key' => 'validasi',
-            'label' => 'Validasi & Poin Keaktifan',
-            'badge' => '12',
+            'label' => 'Validasi',
             'route' => 'admin.validasi',
             'url' => 'admin/validasi-poin',
             'pattern' => ['admin/validasi-poin*', 'admin/validasi*'],
@@ -130,9 +129,9 @@
             {{-- Brand: SIPKPM / Admin Prodi Panel --}}
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-xl no-underline">
                 <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-white">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/>
-                    </svg>
+                    <img src="{{ asset('storage/image/logo-sipkpm.webp') }}"
+                        alt="Logo SIPKPM"
+                        class="h-10 w-10 shrink-0 rounded-xl bg-white object-cover">
                 </span>
                 <span class="flex flex-col">
                     <span class="text-xl font-semibold leading-6 text-white">SIPKPM</span>
@@ -160,11 +159,7 @@
                             @endif
                         </span>
 
-                        @if (! empty($item['badge']))
-                            <span class="ml-auto rounded-full bg-gold px-2 text-xs font-medium text-[#271900]">{{ $item['badge'] }}</span>
-                        @elseif ($current)
-                            <span class="ml-auto h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
-                        @endif
+                        
                     </a>
                 @endforeach
             </nav>
