@@ -153,7 +153,7 @@ class StatistikProdi
     }
 
     /**
-     * Saring koleksi aktivitas berdasarkan periode tahun jika dipilih.
+     * Saring koleksi aktivitas berdasarkan periode tahun akademik jika dipilih.
      */
     private static function filterPeriode(Collection $items, string $periode): Collection
     {
@@ -164,9 +164,32 @@ class StatistikProdi
         $tahunTarget = str_starts_with($periode, '2026') ? 2026 : 2025;
 
         return $items->filter(function ($row) use ($tahunTarget): bool {
-            $tahun = $row->tahun ?? optional($row->validasi?->updated_at ?? $row->created_at)->year;
+            // Organisasi memiliki kolom string `periode` (mis. '2025/2026', '2025', '2026/2027')
+            if (isset($row->periode) && is_string($row->periode) && trim($row->periode) !== '') {
+                $p = trim($row->periode);
+                if ($tahunTarget === 2025) {
+                    return str_contains($p, '2025/2026') || $p === '2025';
+                }
 
-            return (int) $tahun === $tahunTarget;
+                return str_contains($p, '2026/2027') || $p === '2026';
+            }
+
+            // Lomba memiliki kolom integer `tahun`
+            if (isset($row->tahun) && $row->tahun !== null) {
+                return (int) $row->tahun === $tahunTarget;
+            }
+
+            // Proyek menggunakan tanggal validasi / pembuatan berdasarkan tahun akademik (Sep - Agu)
+            $tanggal = $row->validasi?->updated_at ?? $row->created_at;
+            if (! $tanggal) {
+                return false;
+            }
+
+            $tahun = (int) $tanggal->year;
+            $bulan = (int) $tanggal->month;
+            $tahunAkademikMulai = $bulan >= 9 ? $tahun : $tahun - 1;
+
+            return $tahunAkademikMulai === $tahunTarget;
         });
     }
 }

@@ -11,6 +11,7 @@ use App\Models\Validasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 use Throwable;
 
@@ -44,6 +45,8 @@ class MahasiswaDashboardController extends Controller
             'angkatan' => '-',
             'headline' => '-',
             'keahlian' => [],
+            'fotoProfilUrl' => null,
+            'bannerProfilUrl' => null,
             'totalPoin' => 0,
             'profilLengkap' => 0,
             'terverifikasi' => 0,
@@ -75,6 +78,8 @@ class MahasiswaDashboardController extends Controller
                 $data['nim'] = $mhs->nim ?: '-';
                 $data['angkatan'] = $mhs->angkatan ?: '-';
                 $data['headline'] = $mhs->bio_headline ?: '-';
+                $data['fotoProfilUrl'] = $mhs->fotoProfilUrl();
+                $data['bannerProfilUrl'] = $mhs->bannerProfilUrl();
 
                 $keahlian = $mhs->daftar_keahlian;
                 $data['keahlian'] = is_array($keahlian) ? $keahlian : (is_string($keahlian) ? json_decode($keahlian, true) ?: [] : []);
@@ -277,5 +282,159 @@ class MahasiswaDashboardController extends Controller
         $data['tabCounts']['semua'] = $data['terverifikasi'] + $data['menunggu'] + $data['revisi'];
 
         return view('mahasiswa.dashboard', $data);
+    }
+
+    /**
+     * Halaman Ekspor CV / Portofolio (PDF) dengan ringkasan otomatis Gemini AI.
+     */
+    public function eksporCv(Request $request): View
+    {
+        $user = Auth::user();
+        $mhs = Mahasiswa::query()
+            ->with(['pengguna', 'proyek.validasi', 'proyek.dosen', 'organisasi.validasi', 'lomba.validasi', 'lomba.dosen'])
+            ->where('pengguna_id', $user?->id)
+            ->first();
+
+        $nama = $mhs?->nama ?: ($user?->username ?? 'Mahasiswa');
+        $nim = $mhs?->nim ?: '-';
+        $angkatan = $mhs?->angkatan ?: '-';
+        $email = $mhs?->pengguna?->email_institusi ?? ($user?->email_institusi ?? '-');
+        $kontak = $mhs?->kontak ?: '-';
+        $headline = $mhs?->bio_headline ?: 'Mahasiswa Program Studi Pendidikan Ilmu Komputer';
+        $keahlian = is_array($mhs?->daftar_keahlian) ? $mhs->daftar_keahlian : [];
+        $fotoProfilUrl = $mhs?->fotoProfilUrl();
+
+        $proyekAll = $mhs ? $mhs->proyek : collect();
+        $organisasiAll = $mhs ? $mhs->organisasi : collect();
+        $lombaAll = $mhs ? $mhs->lomba : collect();
+
+        $proyekValid = $proyekAll->filter(fn (Proyek $p) => $p->validasi?->status_dosen === 'disetujui')->values();
+        $organisasiValid = $organisasiAll->filter(fn (Organisasi $o) => $o->validasi?->status_dosen === 'disetujui')->values();
+        $lombaValid = $lombaAll->filter(fn (Lomba $l) => $l->validasi?->status_dosen === 'disetujui')->values();
+
+        // Jika belum ada yang terverifikasi, tampilkan seluruh aktivitas agar CV tetap informatif
+        $proyek = $proyekValid->isNotEmpty() ? $proyekValid : $proyekAll;
+        $organisasi = $organisasiValid->isNotEmpty() ? $organisasiValid : $organisasiAll;
+        $lomba = $lombaValid->isNotEmpty() ? $lombaValid : $lombaAll;
+
+        $totalPoin = (int) $proyekValid->sum(fn ($r) => (int) ($r->validasi?->poin ?? 0))
+            + (int) $organisasiValid->sum(fn ($r) => (int) ($r->validasi?->poin ?? 0))
+            + (int) $lombaValid->sum(fn ($r) => (int) ($r->validasi?->poin ?? 0));
+
+        $cacheKey = 'cv_gemini_' . ($mhs?->id ?? $user?->id ?? 'guest');
+        $aiResult = $request->boolean('refresh') ? null : session($cacheKey);
+
+        if (! is_array($aiResult)) {
+            $aiResult = $this->generateCvWithGemini([
+                'nama' => $nama,
+                'nim' => $nim,
+                'angkatan' => $angkatan,
+                'headline' => $headline,
+                'keahlian' => $keahlian,
+                'proyek' => $proyek->map(fn ($p) => $p->judul_proyek . ' (' . $p->peran . ', ' . $p->durasi . ')')->all(),
+                'organisasi' => $organisasi->map(fn ($o) => $o->jabatan . ' di ' . $o->nama_organisasi . ' (' . $o->periode . ')')->all(),
+                'lomba' => $lomba->map(fn ($l) => trim(($l->peringkat_juara ? $l->peringkat_juara . ' - ' : '') . $l->nama_kompetisi . ' (' . $l->tahun . ')'))->all(),
+            ]);
+
+            if ($aiResult['aiUsed']) {
+                session([$cacheKey => $aiResult]);
+            }
+        }
+
+        return view('mahasiswa.cv-export', [
+            'nama' => $nama,
+            'nim' => $nim,
+            'angkatan' => $angkatan,
+            'email' => $email,
+            'kontak' => $kontak,
+            'headline' => $headline,
+            'keahlian' => $keahlian,
+            'fotoProfilUrl' => $fotoProfilUrl,
+            'proyek' => $proyek,
+            'organisasi' => $organisasi,
+            'lomba' => $lomba,
+            'totalPoin' => $totalPoin,
+            'terverifikasiCount' => $proyekValid->count() + $organisasiValid->count() + $lombaValid->count(),
+            'summary' => $aiResult['summary'],
+            'highlights' => $aiResult['highlights'],
+            'aiUsed' => $aiResult['aiUsed'],
+            'aiNote' => $aiResult['aiNote'],
+        ]);
+    }
+
+    /**
+     * Panggil Gemini API untuk menyusun ringkasan profesional dan sorotan CV.
+     */
+    private function generateCvWithGemini(array $profil): array
+    {
+        $fallbackSummary = $profil['headline']
+            . ' Mahasiswa Program Studi Pendidikan Ilmu Komputer angkatan ' . $profil['angkatan']
+            . ' dengan pengalaman dalam ' . (count($profil['proyek']) ?: 0) . ' proyek, '
+            . (count($profil['organisasi']) ?: 0) . ' organisasi, dan '
+            . (count($profil['lomba']) ?: 0) . ' kompetisi.';
+
+        $fallbackHighlights = array_slice(array_merge($profil['lomba'], $profil['proyek'], $profil['organisasi']), 0, 3);
+
+        $apiKey = (string) config('services.gemini.key');
+        $model = (string) config('services.gemini.model', 'gemini-3.5-flash-lite');
+
+        if ($apiKey === '') {
+            return [
+                'summary' => $fallbackSummary,
+                'highlights' => $fallbackHighlights,
+                'aiUsed' => false,
+                'aiNote' => 'GEMINI_API_KEY belum dikonfigurasi.',
+            ];
+        }
+
+        $prompt = "Buat ringkasan CV profesional dalam Bahasa Indonesia yang ringkas, elegan, dan ATS-friendly untuk mahasiswa berikut.\n"
+            . "Data Mahasiswa:\n"
+            . json_encode($profil, JSON_UNESCAPED_UNICODE) . "\n\n"
+            . 'Kembalikan HANYA JSON valid dengan format: {"summary":"2-3 kalimat ringkasan profesional tentang mahasiswa ini","highlights":["poin pencapaian 1","poin pencapaian 2","poin pencapaian 3"]}';
+
+        try {
+            $response = Http::timeout(25)->post(
+                'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent?key=' . $apiKey,
+                [
+                    'contents' => [
+                        ['parts' => [['text' => $prompt]]],
+                    ],
+                    'generationConfig' => [
+                        'responseMimeType' => 'application/json',
+                        'temperature' => 0.5,
+                    ],
+                ]
+            );
+
+            if ($response->successful()) {
+                $rawText = (string) data_get($response->json(), 'candidates.0.content.parts.0.text', '');
+                $decoded = json_decode(trim($rawText), true);
+
+                if (is_array($decoded) && ! empty($decoded['summary'])) {
+                    return [
+                        'summary' => (string) $decoded['summary'],
+                        'highlights' => is_array($decoded['highlights'] ?? null)
+                            ? array_values(array_filter(array_map('strval', $decoded['highlights'])))
+                            : $fallbackHighlights,
+                        'aiUsed' => true,
+                        'aiNote' => 'Ringkasan CV disusun otomatis oleh Gemini AI (' . $model . ').',
+                    ];
+                }
+            }
+
+            return [
+                'summary' => $fallbackSummary,
+                'highlights' => $fallbackHighlights,
+                'aiUsed' => false,
+                'aiNote' => 'Gemini API merespons status ' . $response->status() . ', menggunakan template bawaan.',
+            ];
+        } catch (Throwable $e) {
+            return [
+                'summary' => $fallbackSummary,
+                'highlights' => $fallbackHighlights,
+                'aiUsed' => false,
+                'aiNote' => 'Tidak dapat menghubungi Gemini API, menggunakan template bawaan.',
+            ];
+        }
     }
 }

@@ -12,6 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#22668D">
 <meta name="description" content="SIPKPM — Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa">
+<link rel="icon" type="image/webp" href="{{ asset('storage/image/logo-sipkpm.webp') }}">
+<link rel="apple-touch-icon" href="{{ asset('storage/image/logo-sipkpm.webp') }}">
 
 {{-- Tipografi: Inter (body), Poppins (display), Plus Jakarta Sans (brand) --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">

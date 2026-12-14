@@ -50,6 +50,8 @@ class DirektoriTalenta
                 'angkatan' => $mhs->angkatan,
                 'headline' => $mhs->bio_headline ?: 'Mahasiswa Pendidikan Ilmu Komputer',
                 'skills' => $skills,
+                'foto_profil' => $mhs->fotoProfilUrl(),
+                'banner_profil' => $mhs->bannerProfilUrl(),
                 'proyek_count' => $proyekValid->count(),
                 'organisasi_count' => $orgValid->count(),
                 'lomba_count' => $lombaValid->count(),
@@ -73,10 +75,16 @@ class DirektoriTalenta
                 return false;
             }
 
-            if ($filters['keahlian'] !== '') {
-                $targetSkill = mb_strtolower($filters['keahlian']);
-                $hasSkill = collect($row['skills'])->contains(fn ($s) => mb_strtolower((string) $s) === $targetSkill);
-                if (! $hasSkill) {
+            $selectedSkills = $filters['keahlian_list'] ?? collect(explode(',', (string) ($filters['keahlian'] ?? '')))
+                ->map(fn ($s) => trim((string) $s))
+                ->filter()
+                ->values()
+                ->all();
+
+            if (! empty($selectedSkills)) {
+                $targetSkills = collect($selectedSkills)->map(fn ($s) => mb_strtolower((string) $s));
+                $rowSkills = collect($row['skills'])->map(fn ($s) => mb_strtolower((string) $s));
+                if ($rowSkills->intersect($targetSkills)->isEmpty()) {
                     return false;
                 }
             }

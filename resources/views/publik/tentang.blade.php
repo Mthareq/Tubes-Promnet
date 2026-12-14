@@ -53,24 +53,25 @@
 
         <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 lg:px-8">
             <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-ice">
+                <span class="inline-flex font-display items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-ice">
                     <span class="h-2 w-2 rounded-full bg-gold"></span>
-                    Tentang Sistem • Pendidikan Ilmu Komputer
+                    Tentang Sistem
                 </span>
-                <h1 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                <p class="mt-2 text-xs leading-relaxed text-mute sm:text-sm">
+                <h1 class="mt-3 font-display text-3xl font-display font-bold tracking-tight sm:text-4xl">
                     Sistem Informasi Pemantauan Keaktifan &amp; Rekam Prestasi Mahasiswa
                 </h1>
-                <p class="mt-2.5 text-sm leading-relaxed text-ice/90">
+                <p class="mt-2.5 text-sm font-display leading-relaxed text-ice/90">
                     SIPKPM menyatukan portofolio proyek, pengalaman organisasi, dan prestasi lomba mahasiswa ke dalam satu rekam jejak akademik terverifikasi yang dapat diakses oleh mitra, perekrut, dan masyarakat umum.
                 </p>
 
                 <div class="mt-4 flex flex-wrap gap-3">
                     <a href="{{ route('publik.beranda') }}"
-                       class="flex h-9 items-center rounded-xl bg-gold px-5 text-xs font-bold text-[#271900] no-underline transition hover:brightness-95">
+                       class="flex h-9 items-center font-display rounded-xl bg-gold px-5 text-xs font-bold text-[#271900] no-underline transition hover:brightness-95">
                         Jelajahi Direktori Talenta
                     </a>
                     <a href="{{ route('publik.statistik') }}"
-                       class="flex h-9 items-center rounded-xl border border-white/30 bg-white/10 px-5 text-xs font-semibold text-white no-underline transition hover:bg-white/20">
+                       class="flex h-9 font-display items-center rounded-xl border border-white/30 bg-white/10 px-5 text-xs font-semibold text-white no-underline transition hover:bg-white/20">
                         Lihat Statistik Prodi
                     </a>
                 </div>
@@ -81,7 +82,7 @@
     <main class="relative z-20 mx-auto -mt-10 max-w-7xl space-y-10 px-5 pb-10 lg:px-8">
         {{-- Ringkasan Statistik (Floating Grid) --}}
         <section class="grid gap-4 sm:grid-cols-3">
-            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -90,11 +91,12 @@
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($ringkasan['mahasiswa']) }} Mahasiswa</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Mahasiswa Aktif Pendidikan Ilmu Komputer</p>
+                    <p class="mt-0.5 text-[11px] leading-relaxed font-display text-muted">Mahasiswa Aktif Pendidikan Ilmu Komputer</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
 
-            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/25 text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -103,11 +105,12 @@
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($ringkasan['dosen']) }} Dosen</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Dosen Validator Pembimbing &amp; Prodi</p>
+                    <p class="mt-0.5 text-[11px] font-display leading-relaxed text-muted">Dosen Validator Pembimbing &amp; Prodi</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
 
-            <div class="reveal-card flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="reveal-card group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/25 text-[#9a6700]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
@@ -116,8 +119,9 @@
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-base font-bold leading-snug text-ink">{{ number_format($ringkasan['terverifikasi']) }} Aktivitas</p>
-                    <p class="mt-0.5 text-[11px] leading-relaxed text-muted">Aktivitas Terverifikasi &amp; Disahkan Prodi</p>
+                    <p class="mt-0.5 text-[11px] font-display leading-relaxed text-muted">Aktivitas Terverifikasi &amp; Disahkan Prodi</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
         </section>
 
@@ -131,14 +135,14 @@
         <section>
             <div class="mx-auto max-w-2xl text-center">
                 <h2 class="font-display text-2xl font-bold text-ink">Latar Belakang &amp; Inovasi Solusi</h2>
-                <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                <p class="mt-2 text-xs leading-relaxed text-mute font-display sm:text-sm">
                     Menjawab tantangan pendataan dan visibilitas rekam jejak kemahasiswaan secara terpadu.
                 </p>
             </div>
 
             <div class="mt-8 grid gap-6 lg:grid-cols-2">
                 {{-- Tantangan Sebelumnya --}}
-                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none rounded-card border border-line bg-white p-6 shadow-card" data-reveal="left">
+                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none group relative rounded-card border border-line bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal="left">
                     <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
                         <h3 class="font-display text-base font-bold text-ink">Tantangan Sebelumnya</h3>
                         <span class="rounded-full bg-gold/30 px-3 py-1 text-[11px] font-semibold text-[#271900]">Kondisi Awal</span>
@@ -175,10 +179,11 @@
                             </div>
                         </div>
                     </div>
+                    <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
                 </article>
 
                 {{-- Solusi Terpadu SIPKPM --}}
-                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none rounded-card border border-sky/60 bg-white p-6 shadow-card" data-reveal="right">
+                <article class="reveal-tw js:opacity-0 motion-reduce:animate-none group relative rounded-card border border-sky/60 bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal="right">
                     <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
                         <h3 class="font-display text-base font-bold text-brand">Solusi Terpadu SIPKPM</h3>
                         <span class="rounded-full bg-ice px-3 py-1 text-[11px] font-semibold text-brand">Ekosistem Digital</span>
@@ -215,6 +220,7 @@
                             </div>
                         </div>
                     </div>
+                    <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-sky [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
                 </article>
             </div>
         </section>
@@ -230,7 +236,7 @@
                     ['nama' => 'Admin Prodi', 'tag' => 'Pengelola & Pengesah', 'iconBg' => 'bg-brand text-white', 'tagBg' => 'bg-gold/30 text-[#271900]', 'desc' => 'Mengelola master data sivitas, memvalidasi dokumen administratif organisasi/lomba mandiri, menetapkan poin keaktifan, dan menyusun laporan prodi.'],
                     ['nama' => 'Masyarakat Umum', 'tag' => 'Pencari Talenta', 'iconBg' => 'bg-ice text-brand', 'tagBg' => 'bg-ice/60 text-brand', 'desc' => 'Menjelajahi direktori mahasiswa, mencari talenta berdasarkan keahlian, dan melihat profil terverifikasi secara terbuka tanpa login.'],
                 ] as $role)
-                    <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
+                    <article class="reveal-card group relative rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                         <div class="flex items-center justify-between gap-2">
                             <span class="grid h-10 w-10 place-items-center rounded-xl {{ $role['iconBg'] }}">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
@@ -239,6 +245,11 @@
                         </div>
                         <h3 class="mt-4 font-display text-base font-bold text-ink">{{ $role['nama'] }}</h3>
                         <p class="mt-2 text-xs leading-relaxed text-muted">{{ $role['desc'] }}</p>
+                        @if ($role['nama'] === 'Mahasiswa' || $role['nama'] === 'Admin Prodi')
+                            <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-sky [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
+                        @else
+                            <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
+                        @endif  
                     </article>
                 @endforeach
             </div>
@@ -255,7 +266,7 @@
                     ['no' => '03', 'judul' => 'Pengesahan & Poin Admin', 'desc' => 'Admin Prodi memeriksa kelengkapan dokumen dan menetapkan bobot poin.', 'iconBg' => 'bg-ice text-brand'],
                     ['no' => '04', 'judul' => 'Tayang Lencana Verified', 'desc' => 'Portofolio terbit secara publik dengan lencana terverifikasi resmi.', 'iconBg' => 'bg-gold text-[#271900]'],
                 ] as $step)
-                    <div class="rounded-xl border border-line bg-cream/40 p-4">
+                    <div class="group relative rounded-xl border border-line bg-cream/40 p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-white hover:shadow-xl">
                         <div class="flex items-center justify-between">
                             <span class="grid h-8 w-8 place-items-center rounded-lg {{ $step['iconBg'] }}">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
@@ -264,6 +275,7 @@
                         </div>
                         <h3 class="mt-3 text-xs font-bold text-ink">{{ $step['judul'] }}</h3>
                         <p class="mt-1 text-[11px] leading-relaxed text-muted">{{ $step['desc'] }}</p>
+                        <span class="pointer-events-none absolute -inset-[3px] rounded-[15px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
                     </div>
                 @endforeach
             </div>
@@ -298,15 +310,7 @@
         </section>
     </main>
 
-    <footer class="bg-navy text-white">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs sm:flex-row sm:items-center lg:px-8">
-            <div>
-                <p class="font-jakarta text-sm font-bold text-white">SIPKPM — Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa</p>
-                <p class="mt-1 text-ice/80">Program Studi Pendidikan Ilmu Komputer, Universitas Pendidikan Indonesia.</p>
-            </div>
-            <p class="shrink-0 text-ice/80">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
-        </div>
-    </footer>
+    <x-footer />
 
     <script>
     (function () {

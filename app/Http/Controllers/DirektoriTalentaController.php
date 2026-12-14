@@ -16,10 +16,19 @@ class DirektoriTalentaController extends Controller
      */
     public function index(Request $request): View
     {
+        $rawKeahlian = $request->query('keahlian', '');
+        $selectedSkills = collect(is_array($rawKeahlian) ? $rawKeahlian : explode(',', (string) $rawKeahlian))
+            ->map(fn ($s) => trim((string) $s))
+            ->filter()
+            ->unique(fn ($s) => mb_strtolower($s))
+            ->values()
+            ->all();
+
         $filters = [
             'q' => trim((string) $request->query('q', '')),
             'angkatan' => trim((string) $request->query('angkatan', '')),
-            'keahlian' => trim((string) $request->query('keahlian', '')),
+            'keahlian' => implode(',', $selectedSkills),
+            'keahlian_list' => $selectedSkills,
             'kategori' => trim((string) $request->query('kategori', '')),
             'sort' => trim((string) $request->query('sort', 'poin_desc')),
         ];

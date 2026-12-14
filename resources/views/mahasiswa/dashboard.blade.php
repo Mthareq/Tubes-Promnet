@@ -12,6 +12,9 @@
     ];
     $totalCatatan = $organisasiCount + $lombaCount;
     $initial = collect(explode(' ', trim($nama)))->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+    $publikUrl = \Illuminate\Support\Facades\Route::has('publik.profil-mahasiswa')
+        ? route('publik.profil-mahasiswa', ['nim' => $nim])
+        : url('publik/profil-mahasiswa?nim=' . urlencode((string) $nim));
 @endphp
 
 <div class="min-h-screen bg-cream">
@@ -23,15 +26,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <button type="button" class="flex h-[34px] items-center gap-2 rounded-xl border border-line bg-white px-3 text-xs font-medium text-ink transition hover:border-brand">
+            <button type="button" onclick="bukaModalQrProfil()"
+                    class="flex h-[34px] items-center gap-2 rounded-xl border border-line bg-white px-3 text-xs font-medium text-ink transition hover:border-brand">
                 <svg class="h-4 w-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
                 Salin Tautan / QR Profil
             </button>
-            <button type="button" title="Ekspor PDF memerlukan paket tambahan"
-                    class="flex h-[34px] items-center gap-2 rounded-xl border border-sky bg-white px-3 text-xs font-medium text-brand transition hover:bg-sky/20">
+            <a href="{{ route('mahasiswa.ekspor-cv') }}" target="_blank"
+               class="flex h-[34px] items-center gap-2 rounded-xl border border-sky bg-white px-3 text-xs font-medium text-brand no-underline transition hover:bg-sky/20">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
                 Ekspor CV / Portofolio (PDF)
-            </button>
+            </a>
             <button type="button" data-buka-modal="proyek"
                     class="flex h-8 items-center gap-2 rounded-xl bg-brand px-4 text-xs font-medium text-white transition hover:bg-brand-dark">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -53,14 +57,23 @@
 
         {{-- Profil & kesiapan portofolio --}}
         <section class="overflow-hidden rounded-card border border-line bg-white shadow-card">
-            <div class="h-24 bg-gradient-to-r from-brand to-sky"></div>
+            <div class="relative h-24 overflow-hidden bg-gradient-to-r from-brand to-sky">
+                @if (! empty($bannerProfilUrl))
+                    <img src="{{ $bannerProfilUrl }}" alt="Banner {{ $nama }}" class="h-full w-full object-cover">
+                @endif
+            </div>
             <div class="flex flex-col gap-6 px-6 pb-6 lg:flex-row lg:items-end lg:justify-between">
-                <div class="-mt-12 flex-1">
-                    <div class="grid h-24 w-24 place-items-center rounded-full border-4 border-gold bg-white font-display text-2xl font-semibold text-brand shadow-card">
-                        {{ $initial ?: 'MH' }}
+                <div class="relative z-10 -mt-12 flex-1">
+                    <div class="grid h-24 w-24 place-items-center overflow-hidden rounded-full border-4 border-gold bg-white font-display text-2xl font-semibold text-brand shadow-card">
+                        @if (! empty($fotoProfilUrl))
+                            <img src="{{ $fotoProfilUrl }}" alt="Foto profil {{ $nama }}" class="h-full w-full object-cover">
+                        @else
+                            {{ $initial ?: 'MH' }}
+                        @endif
                     </div>
                     <h2 class="mt-4 font-display text-2xl font-bold text-ink">{{ $nama }}</h2>
-                    <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-medium text-brand">NIM {{ $nim }} • Angkatan {{ $angkatan }}</p>
+                    <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-medium text-brand">NIM {{ $nim }}</p>
+                    <p class="mt-1 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-medium text-brand">Angkatan {{ $angkatan }}</p>
                     <p class="mt-3 max-w-xl whitespace-pre-line text-sm text-muted">{{ $headline }}</p>
 
                     <div class="mt-4 flex flex-wrap items-center gap-2">
@@ -232,5 +245,92 @@
 
     {{-- Modal Tambah Aktivitas (layer "Fitur tambah aktivitas") --}}
     <x-modal-tambah-aktivitas :dosen="$dosenList" />
+
+    {{-- Modal Salin Tautan & QR Profil --}}
+    <div id="modal-qr-profil" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <div class="w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 id="qr-modal-title" class="font-display text-base font-bold text-ink">Bagikan Profil Publik</h3>
+                    <p class="mt-0.5 text-xs text-muted">Pindai QR Code atau salin tautan portofolio terverifikasi Anda.</p>
+                </div>
+                <button type="button" onclick="tutupModalQrProfil()" class="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-cream hover:text-ink" aria-label="Tutup modal">&times;</button>
+            </div>
+
+            <div class="mt-5 flex flex-col items-center rounded-2xl border border-line bg-cream/40 p-5 text-center">
+                <div class="rounded-xl border border-line bg-white p-3 shadow-sm">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ urlencode($publikUrl) }}"
+                         alt="QR Code Profil {{ $nama }}"
+                         class="h-44 w-44">
+                </div>
+                <p class="mt-3 font-display text-sm font-bold text-ink">{{ $nama }}</p>
+                <p class="text-[11px] text-muted">NIM {{ $nim }} &bull; Pendidikan Ilmu Komputer</p>
+            </div>
+
+            <div class="mt-4">
+                <label for="dashboard-publik-url" class="block text-[11px] font-semibold text-ink">Tautan Portofolio Publik</label>
+                <div class="mt-1.5 flex items-center gap-2">
+                    <input id="dashboard-publik-url" type="text" value="{{ $publikUrl }}" readonly
+                           class="h-9 min-w-0 flex-1 rounded-xl border border-line bg-cream/40 px-3 text-[11px] text-ink outline-none">
+                    <button type="button" id="btn-salin-url-qr" onclick="salinTautanQr()"
+                            class="h-9 shrink-0 rounded-xl bg-brand px-3.5 text-xs font-semibold text-white transition hover:bg-brand-dark">
+                        Salin
+                    </button>
+                </div>
+                <p id="status-salin-qr" class="mt-1.5 hidden text-[11px] font-medium text-[#1B7A57]">
+                    Tautan profil berhasil disalin ke clipboard!
+                </p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4">
+                <a href="{{ $publikUrl }}" target="_blank"
+                   class="inline-flex h-9 items-center rounded-xl border border-brand bg-white px-4 text-xs font-semibold text-brand no-underline transition hover:bg-ice/50">
+                    Buka Profil Publik
+                </a>
+                <a href="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data={{ urlencode($publikUrl) }}"
+                   download="qr-profil-{{ $nim }}.png" target="_blank"
+                   class="inline-flex h-9 items-center rounded-xl bg-gold px-4 text-xs font-bold text-[#271900] no-underline transition hover:brightness-95">
+                    Unduh QR Code
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
+
+<script>
+    function salinTautanQr() {
+        const input = document.getElementById('dashboard-publik-url');
+        const btn = document.getElementById('btn-salin-url-qr');
+        const status = document.getElementById('status-salin-qr');
+        if (!input) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value);
+        } else {
+            input.select();
+            document.execCommand('copy');
+        }
+
+        if (status) status.classList.remove('hidden');
+        if (btn) {
+            btn.textContent = 'Tersalin!';
+            setTimeout(() => { btn.textContent = 'Salin'; }, 1800);
+        }
+    }
+
+    function bukaModalQrProfil() {
+        const modal = document.getElementById('modal-qr-profil');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        salinTautanQr();
+    }
+
+    function tutupModalQrProfil() {
+        const modal = document.getElementById('modal-qr-profil');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+</script>
 @endsection

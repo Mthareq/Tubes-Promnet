@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Data staf pengajar UPI (28 dosen) beserta akun peran 'dosen'
+        $this->call(DosenSeeder::class);
+
         // Pastikan ada minimal 1 dosen untuk relasi proyek & lomba
         $dosenIds = Dosen::pluck('id')->all();
         if (empty($dosenIds)) {

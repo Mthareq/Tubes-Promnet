@@ -84,7 +84,7 @@
             </div>
 
             {{-- Filter Periode Akademik Card --}}
-            <div class="w-full max-w-sm rounded-2xl bg-white p-5 text-ink shadow-soft">
+            <div class="group relative w-full max-w-sm rounded-2xl bg-white p-5 text-ink shadow-soft transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex items-center justify-between text-[11px]">
                     <span class="font-semibold text-ink">Filter Periode Akademik</span>
                     <span class="text-muted">Pembaruan: {{ now()->translatedFormat('M Y') }}</span>
@@ -96,8 +96,8 @@
                         '2026' => '2026/2027',
                         '2025' => '2025/2026',
                     ] as $key => $label)
-                        <a href="{{ route('publik.statistik', ['periode' => $key]) }}"
-                           class="rounded-full px-3.5 py-1.5 text-[11px] font-semibold no-underline transition {{ $periode === $key ? 'bg-brand text-white' : 'bg-cream text-ink hover:bg-ice' }}">
+                        <a href="{{ route('publik.statistik', ['periode' => (string) $key]) }}"
+                           class="rounded-full px-3.5 py-1.5 text-[11px] font-semibold no-underline transition {{ (string) $periode === (string) $key ? 'bg-brand text-white shadow-sm' : 'bg-cream text-ink hover:bg-ice' }}">
                             {{ $label }}
                         </a>
                     @endforeach
@@ -107,6 +107,7 @@
                    class="mt-4 flex h-10 w-full items-center justify-center rounded-xl bg-gold text-xs font-bold text-[#271900] no-underline transition hover:brightness-95">
                     Jelajahi Direktori Talenta &rarr;
                 </a>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
         </div>
     </section>
@@ -120,7 +121,7 @@
 
         {{-- 4 Kartu Ringkasan --}}
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Total Aktivitas Terverifikasi</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
@@ -130,10 +131,11 @@
                 <p class="mt-3 font-display text-2xl font-bold text-ink">
                     <span class="count-up tabular-nums" data-count="{{ $stats['total_capaian'] }}">{{ number_format($stats['total_capaian']) }}</span> Karya &amp; Kegiatan
                 </p>
-                <p class="mt-1.5 text-[11px] font-medium text-[#1B7A57]">Rekam jejak resmi prodi</p>
+                <p class="mt-1.5 text-[11px] font-medium text-muted">Rekam jejak resmi prodi</p>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
 
-            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Tingkat Keaktifan Mahasiswa</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
@@ -144,9 +146,10 @@
                     <span class="count-up tabular-nums" data-count="{{ $stats['partisipasi_persen'] }}">{{ number_format($stats['partisipasi_persen'], 1) }}</span> %
                 </p>
                 <p class="mt-1.5 text-[11px] text-muted">{{ $stats['mahasiswa_berkontribusi'] }} dari {{ $stats['mahasiswa_aktif'] }} mahasiswa aktif berkarya</p>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
 
-            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Prestasi Lomba Tervalidasi</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-gold/40 text-[#271900]">
@@ -157,9 +160,10 @@
                     <span class="count-up tabular-nums" data-count="{{ $stats['total_lomba'] }}">{{ number_format($stats['total_lomba']) }}</span> Prestasi
                 </p>
                 <p class="mt-1.5 text-[11px] text-muted">{{ $stats['prestasi_nas_int'] }} tingkat Nasional &amp; Internasional</p>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
 
-            <article class="reveal-card rounded-card border border-line bg-white p-5 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex items-center justify-between gap-2">
                     <p class="text-[11px] font-medium text-muted">Proyek &amp; Pengabdian Dosen-Mahasiswa</p>
                     <span class="grid h-8 w-8 place-items-center rounded-lg bg-ice text-brand">
@@ -170,12 +174,13 @@
                     <span class="count-up tabular-nums" data-count="{{ $stats['total_proyek'] }}">{{ number_format($stats['total_proyek']) }}</span> Proyek
                 </p>
                 <p class="mt-1.5 text-[11px] text-muted">Divalidasi langsung oleh {{ $stats['total_dosen'] }} dosen prodi</p>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
         </section>
 
         {{-- Pertumbuhan Capaian per Tahun + Proporsi Tingkat Kompetisi --}}
         <section class="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card" data-reveal="left">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal="left">
                 <h2 class="font-display text-base font-bold text-ink">Pertumbuhan Capaian Mahasiswa per Tahun &amp; Kategori</h2>
                 <p class="mt-1 text-xs text-muted">Perbandingan jumlah aktivitas terverifikasi berdasarkan 3 pilar utama SIPKPM.</p>
 
@@ -206,9 +211,10 @@
                         @endforeach
                     </div>
                 @endif
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-sky [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
 
-            <article class="reveal-card flex flex-col justify-between rounded-card border border-line bg-white p-6 shadow-card" data-reveal="right">
+            <article class="reveal-card group relative flex flex-col justify-between rounded-card border border-line bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal="right">
                 <div>
                     <h2 class="font-display text-base font-bold text-ink">Proporsi Tingkat Kompetisi &amp; Prestasi</h2>
                     <p class="mt-1 text-xs text-muted">Sebaran capaian lomba yang telah disahkan.</p>
@@ -244,12 +250,13 @@
                         <strong class="text-ink">{{ $tingkatCounts['lokal'] }}</strong>
                     </div>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-sky [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
         </section>
 
         {{-- Pemetaan Keahlian Terpopuler + Sebaran Keaktifan Organisasi --}}
         <section class="grid gap-6 lg:grid-cols-2">
-            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <h2 class="font-display text-base font-bold text-ink">Pemetaan Keahlian (Skills) Terpopuler Mahasiswa</h2>
                 <p class="mt-1 text-xs text-muted">Kompetensi terverifikasi yang paling banyak dikuasai mahasiswa Pendidikan Ilmu Komputer.</p>
 
@@ -276,9 +283,10 @@
                         <p class="py-8 text-center text-xs text-muted">Belum ada data keahlian mahasiswa.</p>
                     @endforelse
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
 
-            <article class="reveal-card rounded-card border border-line bg-white p-6 shadow-card">
+            <article class="reveal-card group relative rounded-card border border-line bg-white p-6 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <h2 class="font-display text-base font-bold text-ink">Sebaran Keaktifan Organisasi &amp; Kepanitiaan</h2>
                 <p class="mt-1 text-xs text-muted">Partisipasi aktif mahasiswa dalam kepemimpinan, kemahasiswaan, dan komunitas.</p>
 
@@ -302,6 +310,7 @@
                         </div>
                     @endforeach
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </article>
         </section>
 
@@ -338,16 +347,7 @@
         </section>
     </main>
 
-    {{-- Dark Navy Footer --}}
-    <footer class="bg-navy text-white">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs sm:flex-row sm:items-center lg:px-8">
-            <div>
-                <p class="font-jakarta text-sm font-bold text-white">SIPKPM — Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa</p>
-                <p class="mt-1 text-ice/80">Program Studi Pendidikan Ilmu Komputer, Universitas Pendidikan Indonesia.</p>
-            </div>
-            <p class="shrink-0 text-ice/80">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
-        </div>
-    </footer>
+    <x-footer />
 
     <script>
         (function () {

@@ -134,7 +134,7 @@
 
         {{-- Ringkasan Statistik Publik (4 Grid) --}}
         <section id="statistik" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -147,9 +147,10 @@
                     </p>
                     <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Direktori talenta aktif Pendidikan Ilmu Komputer</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
 
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice/80 text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
@@ -162,9 +163,10 @@
                     </p>
                     <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Divalidasi langsung oleh dosen pembimbing &amp; prodi</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
 
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/25 text-[#9a6700]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
@@ -179,9 +181,10 @@
                     </p>
                     <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Rekam jejak kompetisi mahasiswa teruji</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
 
-            <div class="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card">
+            <div class="group relative flex items-start gap-3.5 rounded-2xl border border-line bg-white p-5 shadow-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky/25 text-brand">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
@@ -193,6 +196,7 @@
                     </p>
                     <p class="mt-0.5 text-[11px] leading-relaxed text-muted font-display">Akumulasi poin aktivitas tervalidasi program studi</p>
                 </div>
+                <span class="pointer-events-none absolute -inset-[3px] rounded-[19px] border-[3px] border-gold [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-300 ease-out group-hover:[clip-path:inset(0_0_0_0)]" aria-hidden="true"></span>
             </div>
         </section>
 
@@ -236,23 +240,32 @@
             </form>
         </section>
 
-        {{-- Keahlian Populer Pills --}}
+        {{-- Keahlian Populer Pills (Multi-select) --}}
+        @php
+            $selectedSkills = $filters['keahlian_list'] ?? [];
+            $filtersQuery = collect($filters)->except('keahlian_list')->all();
+        @endphp
         <section class="flex flex-wrap items-center gap-2">
             <span class="mr-1 text-xs font-medium text-muted font-display">Keahlian Populer:</span>
-            <a href="{{ route('publik.beranda', array_merge($filters, ['keahlian' => ''])) }}"
-                class="rounded-full font-display px-4 py-1.5 text-xs font-semibold no-underline transition {{ $filters['keahlian'] === '' ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
+            <a href="{{ route('publik.beranda', array_merge($filtersQuery, ['keahlian' => ''])) }}"
+                class="rounded-full font-display px-4 py-1.5 text-xs font-semibold no-underline transition {{ empty($selectedSkills) ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
                 Semua ({{ number_format($stats['total_talenta']) }})
             </a>
 
             @foreach ($skillPopuler as $skill)
-                <?php $isSkillActive = mb_strtolower($filters['keahlian']) === mb_strtolower($skill); ?>
-                <a href="{{ route('publik.beranda', array_merge($filters, ['keahlian' => $isSkillActive ? '' : $skill])) }}"
+                <?php
+                    $isSkillActive = collect($selectedSkills)->contains(fn ($s) => mb_strtolower($s) === mb_strtolower($skill));
+                    $nextSkills = $isSkillActive
+                        ? collect($selectedSkills)->reject(fn ($s) => mb_strtolower($s) === mb_strtolower($skill))->values()->all()
+                        : array_merge($selectedSkills, [$skill]);
+                ?>
+                <a href="{{ route('publik.beranda', array_merge($filtersQuery, ['keahlian' => implode(',', $nextSkills)])) }}"
                     class="rounded-full px-4 py-1.5 text-xs font-medium no-underline transition {{ $isSkillActive ? 'bg-brand text-white shadow-sm' : 'border border-line bg-white text-ink hover:border-sky' }}">
                     {{ $skill }}
                 </a>
             @endforeach
 
-            @if ($filters['q'] !== '' || $filters['angkatan'] !== '' || $filters['keahlian'] !== '' || $filters['kategori'] !== '')
+            @if ($filters['q'] !== '' || $filters['angkatan'] !== '' || ! empty($selectedSkills) || $filters['kategori'] !== '')
                 <a href="{{ route('publik.beranda') }}"
                     class="ml-auto text-xs font-semibold text-brand no-underline hover:underline">
                     Reset Filter
@@ -302,20 +315,27 @@
 
                 <article class="reveal-card flex flex-col justify-between overflow-hidden rounded-card border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-sky">
                     <div>
-                        <div class="flex h-20 items-start justify-between bg-gradient-to-r from-brand to-sky p-4">
-                            <span class="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
+                        <div class="relative flex h-20 items-start justify-between overflow-hidden bg-gradient-to-r from-brand to-sky p-4">
+                            @if (! empty($t['banner_profil']))
+                                <img src="{{ $t['banner_profil'] }}" alt="Banner {{ $t['nama'] }}" class="absolute inset-0 h-full w-full object-cover">
+                            @endif
+                            <span class="relative z-10 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-brand">
                                 Angkatan {{ $t['angkatan'] }}
                             </span>
                             @if ($t['terverifikasi_total'] > 0)
-                                <span class="inline-flex items-center gap-1 rounded-full bg-gold/80 px-2.5 py-1 text-[10px] font-bold text-[#00000]">
+                                <span class="relative z-10 inline-flex items-center gap-1 rounded-full bg-gold/80 px-2.5 py-1 text-[10px] font-bold text-[#00000]">
                                     &#10003;
                                 </span>
                             @endif
                         </div>
 
-                        <div class="-mt-9 px-6">
-                            <div class="grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-gold bg-white font-display text-lg font-bold text-brand shadow-card">
-                                {{ $initial ?: 'MH' }}
+                        <div class="relative z-10 -mt-9 px-6">
+                            <div class="grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-full border-4 border-gold bg-white font-display text-lg font-bold text-brand shadow-card">
+                                @if (! empty($t['foto_profil']))
+                                    <img src="{{ $t['foto_profil'] }}" alt="Foto {{ $t['nama'] }}" class="h-full w-full object-cover">
+                                @else
+                                    {{ $initial ?: 'MH' }}
+                                @endif
                             </div>
 
                             <h2 class="mt-3 font-display text-lg font-bold text-ink">{{ $t['nama'] }}</h2>
@@ -372,18 +392,7 @@
         @endif
     </main>
 
-    {{-- Tentang SIPKPM Footer Section --}}
-    <footer id="tentang" class="mt-12 border-t border-line bg-white">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center lg:px-8">
-            <div>
-                <p class="font-display text-sm font-bold text-brand">SIPKPM Pendidikan Ilmu Komputer</p>
-                <p class="mt-1 max-w-xl font-display">
-                    Sistem Informasi Pemantauan Keaktifan dan Rekam Prestasi Mahasiswa. Seluruh portofolio yang tampil telah melalui verifikasi dosen pembimbing dan pengesahan program studi.
-                </p>
-            </div>
-            <p class="shrink-0 font-display">&copy; {{ date('Y') }} SIPKPM Pendidikan Ilmu Komputer</p>
-        </div>
-    </footer>
+    <x-footer />
 
     <script>
     (function () {

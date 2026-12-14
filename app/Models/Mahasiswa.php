@@ -18,7 +18,19 @@ class Mahasiswa extends Model
         'bio_headline',
         'daftar_keahlian',
         'kontak',
+        'foto_profil',
+        'banner_profil',
     ];
+
+    public function fotoProfilUrl(): ?string
+    {
+        return $this->foto_profil ? asset('storage/' . ltrim($this->foto_profil, '/')) : null;
+    }
+
+    public function bannerProfilUrl(): ?string
+    {
+        return $this->banner_profil ? asset('storage/' . ltrim($this->banner_profil, '/')) : null;
+    }
 
     protected $casts = [
         'daftar_keahlian' => 'array',

@@ -105,6 +105,7 @@ Route::post('/dosen/validasi-poin/{validasi}/sahkan', [DosenValidasiPoin::class,
 Route::post('/dosen/validasi-poin/{validasi}/revisi', [DosenValidasiPoin::class, 'revisi'])->name('dosen.validasi-poin.revisi');
 
     Route::get('/mahasiswa/dashboard', [MahasiswaDashboardController::class, 'index'])->name('mahasiswa.dashboard');
+    Route::get('/mahasiswa/ekspor-cv', [MahasiswaDashboardController::class, 'eksporCv'])->name('mahasiswa.ekspor-cv');
     Route::get('/mahasiswa/profil', [ProfilMahasiswaController::class, 'index'])->name('mahasiswa.profil');
     Route::put('/mahasiswa/profil', [ProfilMahasiswaController::class, 'update'])->name('mahasiswa.profil.update');
     Route::get('/mahasiswa/proyek', [ProyekController::class, 'index'])->name('mahasiswa.proyek');

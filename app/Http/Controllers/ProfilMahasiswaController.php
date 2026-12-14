@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Throwable;
 
@@ -26,6 +27,8 @@ class ProfilMahasiswaController extends Controller
             'headline' => '',
             'kontak' => '',
             'skills' => [],
+            'fotoProfilUrl' => null,
+            'bannerProfilUrl' => null,
             'terverifikasi' => 0,
             'totalPoin' => 0,
             'rekomendasiSkills' => ['Figma', 'Laravel', 'Data Analysis', 'Machine Learning', 'React.js', 'UI/UX Design', 'Python'],
@@ -52,6 +55,8 @@ class ProfilMahasiswaController extends Controller
                 $data['headline'] = (string) ($mhs->bio_headline ?? '');
                 $data['kontak'] = (string) ($mhs->kontak ?? '');
                 $data['skills'] = $skills;
+                $data['fotoProfilUrl'] = $mhs->fotoProfilUrl();
+                $data['bannerProfilUrl'] = $mhs->bannerProfilUrl();
                 $data['terverifikasi'] = $ringkasan['terverifikasi'];
                 $data['totalPoin'] = $ringkasan['poin'];
             }
@@ -71,6 +76,10 @@ class ProfilMahasiswaController extends Controller
             'bio_headline' => ['nullable', 'string', 'max:255'],
             'kontak' => ['nullable', 'string', 'max:50'],
             'keahlian_csv' => ['nullable', 'string', 'max:1000'],
+            'foto_profil' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'banner_profil' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'hapus_foto_profil' => ['nullable', 'boolean'],
+            'hapus_banner_profil' => ['nullable', 'boolean'],
         ]);
 
         $mhs = Mahasiswa::query()
@@ -88,10 +97,36 @@ class ProfilMahasiswaController extends Controller
             ->values()
             ->all();
 
+        $fotoPath = $mhs->foto_profil;
+        if ($request->boolean('hapus_foto_profil') && $fotoPath) {
+            Storage::disk('public')->delete($fotoPath);
+            $fotoPath = null;
+        }
+        if ($request->hasFile('foto_profil')) {
+            if ($fotoPath) {
+                Storage::disk('public')->delete($fotoPath);
+            }
+            $fotoPath = $request->file('foto_profil')->store('mahasiswa/foto', 'public');
+        }
+
+        $bannerPath = $mhs->banner_profil;
+        if ($request->boolean('hapus_banner_profil') && $bannerPath) {
+            Storage::disk('public')->delete($bannerPath);
+            $bannerPath = null;
+        }
+        if ($request->hasFile('banner_profil')) {
+            if ($bannerPath) {
+                Storage::disk('public')->delete($bannerPath);
+            }
+            $bannerPath = $request->file('banner_profil')->store('mahasiswa/banner', 'public');
+        }
+
         $mhs->update([
             'bio_headline' => $validated['bio_headline'] ?? null,
             'kontak' => $validated['kontak'] ?? null,
             'daftar_keahlian' => $skills,
+            'foto_profil' => $fotoPath,
+            'banner_profil' => $bannerPath,
         ]);
 
         return redirect()

@@ -16,7 +16,19 @@ class Dosen extends Model
         'nama_lengkap',
         'no_telepon',
         'jabatan',
+        'foto_profil',
+        'banner_profil',
     ];
+
+    public function fotoProfilUrl(): ?string
+    {
+        return $this->foto_profil ? asset('storage/' . ltrim($this->foto_profil, '/')) : null;
+    }
+
+    public function bannerProfilUrl(): ?string
+    {
+        return $this->banner_profil ? asset('storage/' . ltrim($this->banner_profil, '/')) : null;
+    }
 
     public function pengguna(): BelongsTo
     {

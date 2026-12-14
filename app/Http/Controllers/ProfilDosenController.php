@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Throwable;
@@ -28,6 +29,8 @@ class ProfilDosenController extends Controller
             'no_telepon' => '',
             'email' => $user?->email_institusi ?? '-',
             'username' => $user?->username ?? '-',
+            'fotoProfilUrl' => null,
+            'bannerProfilUrl' => null,
             'tervalidasi' => 0,
             'menunggu' => 0,
             'dbError' => false,
@@ -51,6 +54,8 @@ class ProfilDosenController extends Controller
                 $data['no_telepon'] = (string) ($dosen->no_telepon ?? '');
                 $data['email'] = $dosen->pengguna?->email_institusi ?? $data['email'];
                 $data['username'] = $dosen->pengguna?->username ?? $data['username'];
+                $data['fotoProfilUrl'] = $dosen->fotoProfilUrl();
+                $data['bannerProfilUrl'] = $dosen->bannerProfilUrl();
                 $data['tervalidasi'] = $ringkasan['tervalidasi'];
                 $data['menunggu'] = $ringkasan['menunggu'];
             }
@@ -75,6 +80,10 @@ class ProfilDosenController extends Controller
             'jabatan' => ['nullable', 'string', 'max:100'],
             'no_telepon' => ['nullable', 'string', 'max:20'],
             'email_institusi' => ['required', 'email', 'max:100', Rule::unique('pengguna', 'email_institusi')->ignore($user->id)],
+            'foto_profil' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'banner_profil' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'hapus_foto_profil' => ['nullable', 'boolean'],
+            'hapus_banner_profil' => ['nullable', 'boolean'],
         ], [
             'nama_lengkap.required' => 'Nama lengkap wajib diisi.',
             'nip.required' => 'NIP wajib diisi.',
@@ -83,7 +92,31 @@ class ProfilDosenController extends Controller
             'email_institusi.unique' => 'Email institusi sudah terdaftar.',
         ]);
 
-        DB::transaction(function () use ($validated, $user, $dosen): void {
+        $fotoPath = $dosen?->foto_profil;
+        if ($request->boolean('hapus_foto_profil') && $fotoPath) {
+            Storage::disk('public')->delete($fotoPath);
+            $fotoPath = null;
+        }
+        if ($request->hasFile('foto_profil')) {
+            if ($fotoPath) {
+                Storage::disk('public')->delete($fotoPath);
+            }
+            $fotoPath = $request->file('foto_profil')->store('dosen/foto', 'public');
+        }
+
+        $bannerPath = $dosen?->banner_profil;
+        if ($request->boolean('hapus_banner_profil') && $bannerPath) {
+            Storage::disk('public')->delete($bannerPath);
+            $bannerPath = null;
+        }
+        if ($request->hasFile('banner_profil')) {
+            if ($bannerPath) {
+                Storage::disk('public')->delete($bannerPath);
+            }
+            $bannerPath = $request->file('banner_profil')->store('dosen/banner', 'public');
+        }
+
+        DB::transaction(function () use ($validated, $user, $dosen, $fotoPath, $bannerPath): void {
             $user->update([
                 'email_institusi' => $validated['email_institusi'],
             ]);
@@ -94,6 +127,8 @@ class ProfilDosenController extends Controller
                     'nip' => $validated['nip'],
                     'jabatan' => $validated['jabatan'] ?? null,
                     'no_telepon' => $validated['no_telepon'] ?? null,
+                    'foto_profil' => $fotoPath,
+                    'banner_profil' => $bannerPath,
                 ]);
             } else {
                 Dosen::create([
@@ -102,6 +137,8 @@ class ProfilDosenController extends Controller
                     'nip' => $validated['nip'],
                     'jabatan' => $validated['jabatan'] ?? null,
                     'no_telepon' => $validated['no_telepon'] ?? null,
+                    'foto_profil' => $fotoPath,
+                    'banner_profil' => $bannerPath,
                 ]);
             }
         });
